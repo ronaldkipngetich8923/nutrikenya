@@ -1,18 +1,40 @@
 const path = require("path");
 const fs = require("fs");
-const Database = require("better-sqlite3");
+const { DatabaseSync } = require("node:sqlite");
 
+// Using Node's own built-in SQLite (stable since Node 22) instead of
+// better-sqlite3. The better-sqlite3 native binary -- even the bundled,
+// portable prebuilt one, with no compile step involved at all -- segfaults
+// at startup on Render's runtime (confirmed: disabling npm lifecycle
+// scripts so no recompile could possibly happen made no difference, same
+// crash). node:sqlite has no separate native addon: it's compiled into the
+// official Node binary itself, so there's no ABI/CPU-baseline mismatch
+// possible between "where it was built" and "where it runs".
 const dbPath = process.env.DATABASE_PATH || path.join(__dirname, "nutrikenya.db");
 fs.mkdirSync(path.dirname(path.resolve(dbPath)), { recursive: true });
 
-const db = new Database(dbPath);
-// NOTE: deliberately NOT using `journal_mode = WAL` here. WAL relies on a
-// shared-memory mmap segment, which crashes (segfault, no JS-catchable error)
-// on several sandboxed/container PaaS runtimes -- Render included. The
-// default rollback-journal mode is slightly slower under heavy concurrent
-// writes but is the safe choice for a single small Express process like
-// this one. busy_timeout avoids "database is locked" errors under brief
-// overlapping writes instead.
+const raw = new DatabaseSync(dbPath);
+
+// node:sqlite's DatabaseSync has no .pragma()/.transaction() helpers like
+// better-sqlite3 did. This thin wrapper adds just the bit of surface the
+// rest of the app uses (.pragma, .exec, .prepare) so nothing else needs to
+// change.
+const db = {
+  pragma(stmt) {
+    raw.exec(`PRAGMA ${stmt}`);
+  },
+  exec(sql) {
+    raw.exec(sql);
+  },
+  prepare(sql) {
+    return raw.prepare(sql);
+  },
+};
+
+// Default rollback journal mode (no WAL): WAL needs a shared-memory mmap
+// segment that some sandboxed container runtimes don't fully support.
+// busy_timeout avoids "database is locked" errors under brief overlapping
+// writes from this single small Express process.
 db.pragma("journal_mode = DELETE");
 db.pragma("busy_timeout = 5000");
 
