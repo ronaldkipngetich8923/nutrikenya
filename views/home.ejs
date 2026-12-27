@@ -6,6 +6,8 @@
 
 <% if (heroProduct) { %>
 <section class="reset-hero">
+  <div class="reset-hero-bg-left" aria-hidden="true"></div>
+  <div class="reset-hero-inner container">
   <div class="reset-hero-left">
     <p class="reset-hero-kicker">NutriKenya</p>
     <h1><%= heroProduct.title %></h1>
@@ -47,6 +49,7 @@
         <text x="249" y="244" text-anchor="middle">Rhythm</text>
       </g>
     </svg>
+  </div>
   </div>
 </section>
 <% } else { %>
