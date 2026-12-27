@@ -95,6 +95,23 @@ a { color: inherit; text-decoration: none; }
 .inline-form { display: inline; }
 .nav-account { display: flex; gap: 16px; align-items: center; font-size: 14px; }
 
+/* ---- Trust bar: payment reassurance + accepted-method badges ---- */
+.trust-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 28px; }
+@media (max-width: 640px) { .trust-bar { grid-template-columns: 1fr; } }
+.trust-box { border: 1px solid #eee; border-radius: 10px; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.trust-box p { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.trust-label { color: var(--muted); font-weight: 600 !important; font-size: .85rem !important; margin-bottom: 10px !important; text-transform: uppercase; letter-spacing: .04em; }
+.pay-brand-row { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.pay-brand { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 12px; border-radius: 7px; font-weight: 800; font-size: .78rem; letter-spacing: .02em; line-height: 1.05; }
+.pay-brand.mpesa { color: #4a2b00; background: #4caf1b; }
+.pay-brand.airtel { color: #fff; background: #ed1c24; text-align: center; font-size: .68rem; text-transform: lowercase; }
+.pay-brand .pay-brand-sub { font-size: .6rem; font-weight: 600; }
+.pay-brand.visa { color: #1a1f71; background: #fff; border: 1px solid #ddd; font-style: italic; font-size: .95rem; }
+.pay-brand.mastercard { background: #fff; border: 1px solid #ddd; width: 52px; gap: 0; }
+.pay-brand.mastercard i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; }
+.pay-brand.mastercard i:first-child { background: #eb001b; margin-right: -7px; }
+.pay-brand.mastercard i:last-child { background: #f79e1b; opacity: .85; }
+
 /* ---- Checkout dialog: M-Pesa / Airtel Money / Card tabs ---- */
 .pay-box { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; border: 0; border-radius: 14px; color: var(--ink); background: #fff; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .5); }
 .pay-box:focus, .pay-box:focus-visible { outline: none; }
