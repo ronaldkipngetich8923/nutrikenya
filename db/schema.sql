@@ -1,0 +1,69 @@
+-- NutriKenya on SQLite (matches the Postgres version's shape, adapted for
+-- better-sqlite3: TEXT primary keys holding UUID strings, JSON-encoded arrays
+-- for audience_tags since SQLite has no native array type).
+
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  product_type TEXT NOT NULL CHECK (product_type IN ('ebook', 'challenge', 'bundle', 'meal_plan')),
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  price_kes REAL NOT NULL,
+  cover_image_url TEXT,
+  audience_tags TEXT NOT NULL DEFAULT '[]',   -- JSON array, e.g. ["keto","pregnancy"]
+  duration_days INTEGER,
+  is_active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS product_files (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  file_path TEXT NOT NULL,   -- path relative to uploads/private/
+  file_label TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS bundle_items (
+  bundle_product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  child_product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  PRIMARY KEY (bundle_product_id, child_product_id)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id TEXT PRIMARY KEY,
+  buyer_email TEXT NOT NULL,
+  buyer_phone TEXT,
+  total_kes REAL NOT NULL,
+  payment_method TEXT,
+  payment_status TEXT NOT NULL DEFAULT 'pending' CHECK (payment_status IN ('pending', 'paid', 'failed')),
+  paystack_reference TEXT UNIQUE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id TEXT PRIMARY KEY,
+  order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id TEXT NOT NULL REFERENCES products(id),
+  unit_price_kes REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS deliveries (
+  id TEXT PRIMARY KEY,
+  order_item_id TEXT NOT NULL REFERENCES order_items(id) ON DELETE CASCADE,
+  file_path TEXT NOT NULL,
+  file_label TEXT NOT NULL,
+  download_token TEXT UNIQUE NOT NULL,
+  sent_at TEXT,
+  expires_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  id TEXT PRIMARY KEY,
+  order_id TEXT REFERENCES orders(id) ON DELETE CASCADE,
+  endpoint TEXT NOT NULL,
+  keys_json TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_products_type ON products (product_type);
+CREATE INDEX IF NOT EXISTS idx_deliveries_token ON deliveries (download_token);

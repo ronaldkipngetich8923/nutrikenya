@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<section class="container center-page">
+  <h1>Payment received 🎉</h1>
+  <p>Check your email for your download link<% if (reference) { %> (ref: <%= reference %>)<% } %>.
+     It can take up to a minute to arrive.</p>
+  <p class="muted">Didn't get it? Use the WhatsApp button in the corner and quote your order reference.</p>
+</section>
+<%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <h1>Meal plans, challenges &amp; eBooks for every Kenyan goal</h1>
+    <p>Pay with M-Pesa, Airtel Money or card. Instant download, lifetime access.</p>
+  </div>
+</section>
+
+<section id="catalogue" class="container">
+  <div class="filters">
+    <a class="chip <%= activeType === '' ? 'active' : '' %>" href="/?tag=<%= activeTag %>">All</a>
+    <% types.forEach(function(t) { %>
+      <a class="chip <%= activeType === t ? 'active' : '' %>" href="/?type=<%= t %>&tag=<%= activeTag %>">
+        <%= t.replace('_', ' ') %>
+      </a>
+    <% }) %>
+    <span class="sep">|</span>
+    <% tags.forEach(function(tag) { %>
+      <a class="chip tag <%= activeTag === tag ? 'active' : '' %>"
+         href="/?type=<%= activeType %>&tag=<%= activeTag === tag ? '' : tag %>">
+        <%= tag %>
+      </a>
+    <% }) %>
+  </div>
+
+  <div class="product-grid">
+    <% products.forEach(function(p) { %>
+      <a class="product-card" href="/products/<%= p.slug %>">
+        <div class="product-cover" style="background-image:url('<%= p.cover_image_url || '' %>')">
+          <span class="badge badge-<%= p.product_type %>">
+            <%= p.product_type.replace('_', ' ') %><% if (p.product_type === 'challenge' && p.duration_days) { %> &middot; <%= p.duration_days %> days<% } %>
+          </span>
+        </div>
+        <div class="product-body">
+          <h3><%= p.title %></h3>
+          <p class="muted"><%= p.description %></p>
+          <p class="price">KES <%= p.price_kes.toLocaleString() %></p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+  <% if (products.length === 0) { %>
+    <p class="muted center">No products match that filter yet.</p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>
