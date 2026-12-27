@@ -94,3 +94,41 @@ a { color: inherit; text-decoration: none; }
 .file-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px; border-bottom: 1px solid #f3f3f3; }
 .inline-form { display: inline; }
 .nav-account { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+
+/* ---- Checkout dialog: M-Pesa / Airtel Money / Card tabs ---- */
+.pay-box { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; border: 0; border-radius: 14px; color: var(--ink); background: #fff; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .5); }
+.pay-box:focus, .pay-box:focus-visible { outline: none; }
+.pay-box::backdrop { background: rgba(10, 18, 12, .72); }
+.pay-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #eee; }
+.pay-head > div { flex: 1; min-width: 0; text-align: right; font-size: .9rem; color: var(--muted); }
+.pay-head > div span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pay-head > div strong { color: var(--green); }
+.pay-x { background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 8px; }
+.pay-way { padding: 18px 16px 8px; }
+.pay-way[hidden] { display: none; }
+.pay-way h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.pay-way > p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+.pay-way .form { margin-top: 10px; display: grid; gap: 10px; }
+.pay-way .form label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+.pay-way .form input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+.pay-way > .way-other { margin: 14px 0 6px; color: var(--muted); font-size: .86rem; text-align: center; }
+.pay-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; background: var(--bg); border-bottom: 1px solid #eee; }
+.pay-list button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px; border: 1.5px solid #ddd; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.pay-list button[aria-selected=true] { border-color: var(--green); background: #eafbf1; color: var(--green); }
+.pay-error { background: rgba(220, 62, 50, .08); color: #c0392b; border: 1px solid rgba(220, 62, 50, .3); padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: .9rem; }
+.pay-error[hidden] { display: none; }
+.co-secured { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 16px; color: var(--muted); font-size: .78rem; text-align: center; }
+.spin { display: inline-block; width: 18px; height: 18px; border: 3px solid #eafbf1; border-top-color: var(--green); border-radius: 50%; animation: pay-spin 1s linear infinite; vertical-align: middle; margin-right: 6px; }
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+.wait-line { text-align: center; color: var(--muted); }
+.way-other { margin: 14px 0 6px; text-align: center; }
+.linkish { background: none; border: 0; padding: 0; color: var(--green); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 4s; } }
+@media (min-width: 520px) {
+  .pay-box.has-list { width: 560px; }
+  .pay-box.has-list[open] { display: grid; grid-template-columns: 150px minmax(0, 1fr); }
+  .pay-list { display: flex; flex-direction: column; gap: 0; padding: 18px 0 0; border: 0; border-right: 1px solid #eee; }
+  .pay-list button { min-height: 52px; padding: 8px 14px; border: 0; border-top: 1px solid #f0f0f0; border-radius: 0; background: none; font-size: .9rem; justify-content: flex-start; }
+  .pay-list button[aria-selected=true] { background: #fff; box-shadow: inset 4px 0 0 var(--green); }
+  .has-list .pay-way { padding: 22px 24px 8px; min-height: 240px; }
+}

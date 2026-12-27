@@ -4,10 +4,18 @@
 <body>
 <%- include('partials/header') %>
 <section class="container center-page">
-  <h1>Payment received 🎉</h1>
-  <p>Check your email for your download link<% if (reference) { %> (ref: <%= reference %>)<% } %>.
-     It can take up to a minute to arrive.</p>
-  <p class="muted">Didn't get it? Use the WhatsApp button in the corner and quote your order reference.</p>
+  <% if (pending) { %>
+    <h1>Still confirming your payment&hellip;</h1>
+    <p>We don't see a finished payment yet<% if (reference) { %> for ref <%= reference %><% } %>.
+       If you were charged, your access opens by itself as soon as it's confirmed --
+       no need to pay again.</p>
+    <p class="muted">Still nothing after a few minutes? Use the WhatsApp button in the corner and quote your order reference.</p>
+  <% } else { %>
+    <h1>Payment received 🎉</h1>
+    <p>Check your email for your download link<% if (reference) { %> (ref: <%= reference %>)<% } %>.
+       It can take up to a minute to arrive.</p>
+    <p class="muted">Didn't get it? Use the WhatsApp button in the corner and quote your order reference.</p>
+  <% } %>
 </section>
 <%- include('partials/footer') %>
 </body>

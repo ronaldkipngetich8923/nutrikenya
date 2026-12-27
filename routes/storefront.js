@@ -1,5 +1,7 @@
 const express = require("express");
 const db = require("../db");
+const { verifyTransaction } = require("../lib/paystack");
+const { confirmReference } = require("../lib/orderFulfillment");
 
 const router = express.Router();
 
@@ -69,10 +71,23 @@ router.get("/products/:slug", (req, res) => {
   });
 });
 
-router.get("/checkout/success", (req, res) => {
+router.get("/checkout/success", async (req, res) => {
+  const reference = req.query.reference || "";
+  // The webhook usually wins the race, but double-check here too so this
+  // page is trustworthy even if the webhook is delayed or hasn't arrived --
+  // confirmReference is idempotent either way.
+  let state = "unknown";
+  if (reference) {
+    try {
+      state = await confirmReference(reference, { verifyTransaction });
+    } catch (err) {
+      console.error("checkout/success confirm:", err.message);
+    }
+  }
   res.render("checkout-success", {
     title: "Payment received",
-    reference: req.query.reference || "",
+    reference,
+    pending: state !== "paid",
   });
 });
 

@@ -43,13 +43,62 @@
     <form id="checkout-form" data-product-id="<%= product.id %>">
       <input type="email" name="email" placeholder="you@example.com"
              value="<%= typeof user !== 'undefined' && user ? user.email : '' %>" required />
-      <button type="submit">Buy now</button>
+      <button type="button" data-pay-open>Buy now</button>
     </form>
   </div>
   <p id="checkout-error" class="error"></p>
 </section>
 
+<dialog class="pay-box has-list" id="pay" aria-label="Pay for <%= product.title %>">
+  <div class="pay-list" role="tablist" aria-label="Pay with">
+    <button type="button" role="tab" id="tab-mpesa" aria-controls="way-mpesa" aria-selected="true" data-way="mpesa">M‑PESA</button>
+    <button type="button" role="tab" id="tab-airtel" aria-controls="way-airtel" aria-selected="false" data-way="airtel">Airtel Money</button>
+    <button type="button" role="tab" id="tab-card" aria-controls="way-card" aria-selected="false" data-way="card">Card</button>
+  </div>
+  <div class="pay-main">
+    <div class="pay-head">
+      <div><span data-pay-email><%= product.title %></span>Pay <strong>KES <%= product.price_kes.toLocaleString() %></strong></div>
+      <button type="button" class="pay-x" data-pay-close aria-label="Close">&times;</button>
+    </div>
+    <div class="pay-error" role="alert" data-box-error hidden></div>
+
+    <section class="pay-way" id="way-mpesa" role="tabpanel" aria-labelledby="tab-mpesa">
+      <h2>M‑PESA</h2>
+      <p>Enter your Safaricom number. Your phone will ask for your PIN.</p>
+      <form class="form" data-charge="mpesa">
+        <label>Phone number <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="07XX XXX XXX"></label>
+        <button class="btn" type="submit">Pay KES <%= product.price_kes.toLocaleString() %></button>
+      </form>
+    </section>
+
+    <section class="pay-way" id="way-airtel" role="tabpanel" aria-labelledby="tab-airtel" hidden>
+      <h2>Airtel Money</h2>
+      <p>Enter your Airtel number. Your phone will ask for your PIN.</p>
+      <form class="form" data-charge="airtel">
+        <label>Phone number <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="07XX XXX XXX"></label>
+        <button class="btn" type="submit">Pay KES <%= product.price_kes.toLocaleString() %></button>
+      </form>
+    </section>
+
+    <section class="pay-way" id="way-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+      <h2>Card</h2>
+      <p>Visa, Mastercard or Verve, in Paystack's secure window.</p>
+      <button class="btn" type="button" data-card>Pay KES <%= product.price_kes.toLocaleString() %></button>
+    </section>
+
+    <section class="pay-way" id="way-wait" aria-live="polite" hidden>
+      <h2 data-wait-title>Check your phone</h2>
+      <p data-wait-text>Enter your PIN when your phone asks. Keep this page open.</p>
+      <p class="wait-line"><span class="spin" aria-hidden="true"></span>Waiting for your payment&hellip;</p>
+      <p class="way-other"><button type="button" class="linkish" data-wait-back>Choose another way to pay</button></p>
+    </section>
+
+    <p class="co-secured">Secured by Paystack &middot; M‑Pesa, Airtel Money and cards</p>
+  </div>
+</dialog>
+
 <%- include('partials/footer') %>
+<script src="https://js.paystack.co/v2/inline.js" async></script>
 <script src="/js/checkout.js"></script>
 </body>
 </html>
