@@ -28,6 +28,9 @@ router.get("/", (req, res) => {
   sql += " ORDER BY created_at DESC";
 
   const products = db.prepare(sql).all(...params).map(parseProduct);
+  const heroProductRow = db
+    .prepare("SELECT * FROM products WHERE slug = '90-day-kenya-body-reset' AND is_active = 1")
+    .get();
 
   res.render("home", {
     title: "NutriKenya — Meal Plans, Challenges & eBooks",
@@ -36,7 +39,16 @@ router.get("/", (req, res) => {
     tags: TAGS,
     activeType: type || "",
     activeTag: tag || "",
+    heroProduct: heroProductRow ? parseProduct(heroProductRow) : null,
   });
+});
+
+router.get("/about", (req, res) => {
+  res.render("about", { title: "About — NutriKenya" });
+});
+
+router.get("/contact", (req, res) => {
+  res.render("contact", { title: "Contact — NutriKenya" });
 });
 
 router.get("/products/:slug", (req, res) => {

@@ -2,7 +2,11 @@
   <div class="container header-row">
     <a href="/" class="brand">NutriKenya</a>
     <nav class="nav-account">
+      <a href="/">Home</a>
       <a href="/#catalogue">Shop</a>
+      <a href="https://wa.me/<%= process.env.WHATSAPP_NUMBER %>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
       <% if (typeof user !== 'undefined' && user) { %>
         <a href="/account">My account</a>
         <form class="inline-form" method="post" action="/logout">

@@ -4,12 +4,56 @@
 <body>
 <%- include('partials/header') %>
 
+<% if (heroProduct) { %>
+<section class="reset-hero">
+  <div class="reset-hero-left">
+    <p class="reset-hero-kicker">NutriKenya</p>
+    <h1><%= heroProduct.title %></h1>
+    <p class="reset-hero-sub">A step-by-step plan using real Kenyan meals</p>
+    <p class="reset-hero-stages">Sugar Detox &rarr; No-Carb Reset &rarr; Flat-Tummy Focus &rarr; Lasting Rhythm</p>
+    <div class="reset-hero-ctas">
+      <a class="btn btn-pill" href="/products/<%= heroProduct.slug %>">Start my 90-day reset</a>
+      <a class="btn btn-pill btn-outline" href="/products/<%= heroProduct.slug %>">See what's inside</a>
+    </div>
+  </div>
+  <div class="reset-hero-right">
+    <svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" class="reset-hero-phone">
+      <rect x="10" y="10" width="340" height="420" rx="34" fill="#0d2318" />
+      <rect x="22" y="22" width="316" height="396" rx="24" fill="#145C38" />
+      <text x="180" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#fff">90-Day Kenya</text>
+      <text x="180" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="30" fill="#F2A33C">Body Reset</text>
+      <text x="180" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#d7ece0">A roadmap to a healthier rhythm,</text>
+      <text x="180" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#d7ece0">built on everyday Kenyan meals</text>
+      <circle cx="180" cy="250" r="60" fill="#0d2318" />
+      <circle cx="180" cy="250" r="60" fill="none" stroke="#F2A33C" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" transform="rotate(-90 180 250)" />
+      <text x="180" y="257" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="20" fill="#fff">90</text>
+      <g font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#145C38">
+        <rect x="34" y="340" width="68" height="46" rx="8" fill="#eafbf1" />
+        <text x="68" y="360" text-anchor="middle">Week 1</text>
+        <text x="68" y="374" text-anchor="middle">Sugar Detox</text>
+        <rect x="112" y="340" width="68" height="46" rx="8" fill="#eafbf1" />
+        <text x="146" y="358" text-anchor="middle">Week 2-3</text>
+        <text x="146" y="371" text-anchor="middle">No-Carb</text>
+        <text x="146" y="382" text-anchor="middle">Reset</text>
+        <rect x="190" y="340" width="68" height="46" rx="8" fill="#eafbf1" />
+        <text x="224" y="360" text-anchor="middle">Month 2</text>
+        <text x="224" y="374" text-anchor="middle">Flat Tummy</text>
+        <rect x="268" y="340" width="68" height="46" rx="8" fill="#eafbf1" />
+        <text x="302" y="360" text-anchor="middle">Month 3</text>
+        <text x="302" y="374" text-anchor="middle">Lasting</text>
+        <text x="302" y="385" text-anchor="middle">Rhythm</text>
+      </g>
+    </svg>
+  </div>
+</section>
+<% } else { %>
 <section class="hero">
   <div class="container">
     <h1>Meal plans, challenges &amp; eBooks for every Kenyan goal</h1>
     <p>Pay with M-Pesa, Airtel Money or card. Instant download, lifetime access.</p>
   </div>
 </section>
+<% } %>
 
 <section id="catalogue" class="container">
   <div class="filters">

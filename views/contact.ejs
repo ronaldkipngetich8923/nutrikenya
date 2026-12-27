@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<section class="container center-page">
+  <h1>Contact us</h1>
+  <p>The fastest way to reach us is WhatsApp -- we usually reply within
+     minutes during the day.</p>
+  <p>
+    <a class="btn" href="https://wa.me/<%= process.env.WHATSAPP_NUMBER %>" target="_blank" rel="noopener noreferrer">
+      Chat on WhatsApp
+    </a>
+  </p>
+  <p class="muted">Already paid and didn't get your download? Message us
+     with your order reference (shown on the payment confirmation page) and
+     we'll resend it.</p>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>
