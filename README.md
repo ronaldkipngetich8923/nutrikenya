@@ -111,10 +111,30 @@ multi-file bundles, and tagged meal plans.
    `SESSION_SECRET` and `NODE_ENV=production`.
 6. Point your domain's DNS (e.g. via Cloudflare, same as PitchIQ) at the
    Render service.
-7. Run `npm run seed` once via Render's Shell tab to initialize the sample
-   catalogue, then `npm run create-admin -- you@example.com "a-strong-password"`
-   to create your admin login. Log in at `/admin/login` and replace the
-   sample products with your real ones.
+7. Set **ADMIN_EMAIL** and **ADMIN_PASSWORD** as environment variables (any
+   email + a password 8+ characters). The app seeds the sample catalogue and
+   creates/confirms that admin login automatically on every boot — no Shell
+   access needed, which matters because **Render's free plan doesn't offer a
+   Shell tab at all** (see the note below on `npm run seed` / `create-admin`).
+   Log in at `/admin/login` with those credentials and replace the sample
+   products with your real ones.
+
+   (If you're on a paid plan with Shell access, you can still run
+   `npm run seed` / `npm run create-admin -- email password` manually instead
+   — both are idempotent either way.)
+
+> **Free plan warning:** Render's free web services have an *ephemeral
+> filesystem* — it's wiped on every deploy, every manual restart, and every
+> time the service spins down from inactivity (free instances sleep after
+> ~15 minutes idle and reset on the next request). Without a paid plan's
+> **persistent disk** mounted at `DATABASE_PATH`/`UPLOADS_DIR`, that means
+> your SQLite database — every order, customer account, and admin-uploaded
+> file — gets reset back to the auto-seeded sample catalogue on a regular
+> basis. The auto-bootstrap above (step 7) makes that survivable rather than
+> broken (the catalogue and your admin login always come back), but **real
+> customer orders and uploaded files will still be lost** whenever it
+> happens. If you intend to actually take payments on this site, upgrade to
+> Render's Starter plan (or higher) and add a persistent disk — see step 4.
 
 ## Known limitation (same one flagged for PitchIQ)
 

@@ -5,6 +5,26 @@ const path = require("path");
 
 require("./db"); // ensures schema is created before routes run
 
+// Auto-bootstrap on every boot so this works on Render's free plan too,
+// which has no Shell access to run `npm run seed` / `npm run create-admin`
+// by hand. Both are idempotent -- safe to run on every single restart.
+if (process.env.SKIP_SEED !== "true") {
+  require("./db/seed");
+}
+if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+  const { ensureAdmin } = require("./lib/ensureAdmin");
+  try {
+    const result = ensureAdmin(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD);
+    console.log(
+      result.created
+        ? `Admin user ${result.email} created from ADMIN_EMAIL/ADMIN_PASSWORD.`
+        : `Admin user ${result.email} confirmed from ADMIN_EMAIL/ADMIN_PASSWORD.`
+    );
+  } catch (err) {
+    console.error(`Could not bootstrap admin user: ${err.message}`);
+  }
+}
+
 const SqliteSessionStore = require("./lib/sessionStore");
 const { attachUser } = require("./lib/auth");
 const { COVERS_DIR } = require("./lib/paths");
