@@ -4,3 +4,5 @@ db/nutrikenya.db
 uploads/private/*
 !uploads/private/.gitkeep
 *.log
+uploads/covers/*
+!uploads/covers/.gitkeep

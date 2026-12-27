@@ -41,7 +41,8 @@
   <div class="buy-box">
     <span class="price-large">KES <%= product.price_kes.toLocaleString() %></span>
     <form id="checkout-form" data-product-id="<%= product.id %>">
-      <input type="email" name="email" placeholder="you@example.com" required />
+      <input type="email" name="email" placeholder="you@example.com"
+             value="<%= typeof user !== 'undefined' && user ? user.email : '' %>" required />
       <button type="submit">Buy now</button>
     </form>
   </div>

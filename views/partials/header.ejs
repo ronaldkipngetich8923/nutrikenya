@@ -1,6 +1,16 @@
 <header class="site-header">
   <div class="container header-row">
     <a href="/" class="brand">NutriKenya</a>
-    <nav><a href="/#catalogue">Shop</a></nav>
+    <nav class="nav-account">
+      <a href="/#catalogue">Shop</a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="/account">My account</a>
+        <form class="inline-form" method="post" action="/logout">
+          <button class="btn btn-secondary btn-small" type="submit">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+      <% } %>
+    </nav>
   </div>
 </header>

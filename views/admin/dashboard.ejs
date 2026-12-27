@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<section class="admin-page">
+  <div class="admin-header">
+    <h1>Products</h1>
+    <div class="form-actions">
+      <a class="btn" href="/admin/products/new">+ New product</a>
+      <form class="inline-form" method="post" action="/admin/logout">
+        <button class="btn btn-secondary btn-small" type="submit">Log out</button>
+      </form>
+    </div>
+  </div>
+
+  <table class="admin-table">
+    <thead>
+      <tr><th>Title</th><th>Type</th><th>Price</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% products.forEach(function(p) { %>
+        <tr>
+          <td><%= p.title %></td>
+          <td><%= p.product_type.replace('_', ' ') %></td>
+          <td>KES <%= p.price_kes.toLocaleString() %></td>
+          <td><%= p.is_active ? 'Active' : 'Hidden' %></td>
+          <td>
+            <a class="btn btn-secondary btn-small" href="/admin/products/<%= p.id %>/edit">Edit</a>
+            <form class="inline-form" method="post" action="/admin/products/<%= p.id %>/delete"
+                  onsubmit="return confirm('Hide this product from the storefront?');">
+              <button class="btn btn-danger btn-small" type="submit"><%= p.is_active ? 'Hide' : 'Delete' %></button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (products.length === 0) { %>
+        <tr><td colspan="5" class="muted">No products yet. Add your first one.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>

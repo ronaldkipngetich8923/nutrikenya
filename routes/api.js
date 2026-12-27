@@ -2,9 +2,9 @@ const express = require("express");
 const { randomUUID } = require("crypto");
 const db = require("../db");
 const { initializeTransaction, verifyTransaction, verifyWebhookSignature } = require("../lib/paystack");
-const { sendDeliveryEmail } = require("../lib/email");
 const { notifyAdmin } = require("../lib/telegram");
-const { saveSubscription, notifyOrderReady } = require("../lib/webpush");
+const { saveSubscription } = require("../lib/webpush");
+const { deliverOrder } = require("../lib/delivery");
 
 const router = express.Router();
 
@@ -22,11 +22,14 @@ router.post("/checkout", express.json(), (req, res) => {
 
   const reference = `nk_${randomUUID()}`;
   const orderId = randomUUID();
+  // Attaches the order to the signed-in buyer, if any, so it shows up on
+  // their /account page later -- but checkout still works signed-out.
+  const userId = req.user ? req.user.id : null;
 
   db.prepare(
-    `INSERT INTO orders (id, buyer_email, total_kes, payment_status, paystack_reference)
-     VALUES (?, ?, ?, 'pending', ?)`
-  ).run(orderId, email, product.price_kes, reference);
+    `INSERT INTO orders (id, user_id, buyer_email, total_kes, payment_status, paystack_reference)
+     VALUES (?, ?, ?, ?, 'pending', ?)`
+  ).run(orderId, userId, email, product.price_kes, reference);
 
   db.prepare(
     `INSERT INTO order_items (id, order_id, product_id, unit_price_kes) VALUES (?, ?, ?, ?)`
@@ -82,52 +85,7 @@ router.post("/paystack/webhook", express.raw({ type: "*/*" }), async (req, res) 
     order.id
   );
 
-  const items = db
-    .prepare(
-      `SELECT oi.*, p.title as product_title, p.product_type FROM order_items oi
-       JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ?`
-    )
-    .all(order.id);
-
-  const whatsappNumber = process.env.WHATSAPP_NUMBER;
-  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
-
-  for (const item of items) {
-    // Resolve every file to deliver: the product's own files, plus -- for a
-    // bundle -- every child product's files too.
-    const productIds = [item.product_id];
-    if (item.product_type === "bundle") {
-      const children = db
-        .prepare("SELECT child_product_id FROM bundle_items WHERE bundle_product_id = ?")
-        .all(item.product_id);
-      productIds.push(...children.map((c) => c.child_product_id));
-    }
-
-    const placeholders = productIds.map(() => "?").join(",");
-    const files = db
-      .prepare(`SELECT * FROM product_files WHERE product_id IN (${placeholders})`)
-      .all(...productIds);
-
-    const deliveryFiles = [];
-    for (const file of files) {
-      const token = randomUUID();
-      db.prepare(
-        `INSERT INTO deliveries (id, order_item_id, file_path, file_label, download_token, sent_at, expires_at)
-         VALUES (?, ?, ?, ?, ?, datetime('now'), ?)`
-      ).run(randomUUID(), item.id, file.file_path, file.file_label, token, expiresAt);
-
-      deliveryFiles.push({ label: file.file_label, url: `${process.env.SITE_URL}/download/${token}` });
-    }
-
-    await sendDeliveryEmail({
-      toEmail: order.buyer_email,
-      orderTitle: item.product_title,
-      files: deliveryFiles,
-      whatsappNumber,
-    });
-  }
-
-  await notifyOrderReady(order.id, "Your NutriKenya download is ready — check your email.");
+  await deliverOrder(order);
   await notifyAdmin(
     `*New order paid*\n${order.buyer_email}\nKES ${order.total_kes}\nChannel: ${verified.data.channel}\nRef: ${reference}`
   );

@@ -41,4 +41,13 @@ db.pragma("busy_timeout = 5000");
 const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
 db.exec(schema);
 
+// `CREATE TABLE IF NOT EXISTS` above only takes effect for a brand-new
+// database file. A database that already exists (e.g. the live one on
+// Render, created before accounts existed) keeps its old `orders` shape
+// forever unless we add the missing column by hand.
+const orderColumns = db.prepare("PRAGMA table_info(orders)").all().map((c) => c.name);
+if (!orderColumns.includes("user_id")) {
+  db.exec("ALTER TABLE orders ADD COLUMN user_id TEXT REFERENCES users(id)");
+}
+
 module.exports = db;

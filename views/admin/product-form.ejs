@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<section class="admin-page">
+  <div class="admin-header">
+    <h1><%= product && product.id ? 'Edit product' : 'New product' %></h1>
+    <a class="btn btn-secondary btn-small" href="/admin">&larr; Back to products</a>
+  </div>
+
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+  <form method="post"
+        action="<%= product && product.id ? '/admin/products/' + product.id : '/admin/products' %>"
+        enctype="multipart/form-data">
+
+    <div class="form-field">
+      <label for="title">Title</label>
+      <input id="title" name="title" value="<%= (product && product.title) || '' %>" required />
+    </div>
+
+    <% if (!(product && product.id)) { %>
+      <div class="form-field">
+        <label for="slug">URL slug (optional — generated from the title if left blank)</label>
+        <input id="slug" name="slug" placeholder="e.g. 21-day-flat-tummy" />
+      </div>
+    <% } %>
+
+    <div class="form-field">
+      <label for="product_type">Type</label>
+      <select id="product_type" name="product_type" <%= product && product.id ? 'disabled' : '' %> required>
+        <% types.forEach(function(t) { %>
+          <option value="<%= t %>" <%= product && product.product_type === t ? 'selected' : '' %>>
+            <%= t.replace('_', ' ') %>
+          </option>
+        <% }) %>
+      </select>
+      <% if (product && product.id) { %>
+        <input type="hidden" name="product_type" value="<%= product.product_type %>" />
+        <span class="muted">Type can't be changed after a product is created.</span>
+      <% } %>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description"><%= (product && product.description) || '' %></textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="price_kes">Price (KES)</label>
+      <input id="price_kes" name="price_kes" type="number" step="1" min="0"
+             value="<%= (product && product.price_kes) || '' %>" required />
+    </div>
+
+    <div class="form-field">
+      <label for="duration_days">Duration in days (challenges only)</label>
+      <input id="duration_days" name="duration_days" type="number" min="1"
+             value="<%= (product && product.duration_days) || '' %>" />
+    </div>
+
+    <div class="form-field">
+      <label>Audience tags</label>
+      <div class="checkbox-row">
+        <% var activeTags = (product && product.audience_tags) || []; %>
+        <% knownTags.forEach(function(tag) { %>
+          <label>
+            <input type="checkbox" name="tags" value="<%= tag %>" <%= activeTags.includes(tag) ? 'checked' : '' %> />
+            <%= tag %>
+          </label>
+        <% }) %>
+      </div>
+      <span class="muted">Pregnancy/diabetes show a "not medical advice" disclaimer automatically.</span>
+    </div>
+
+    <div class="form-field">
+      <label for="cover">Cover image</label>
+      <% if (product && product.cover_image_url) { %>
+        <img src="<%= product.cover_image_url %>" alt="" style="width:120px;border-radius:8px;margin-bottom:6px;" />
+      <% } %>
+      <input id="cover" name="cover" type="file" accept="image/*" />
+    </div>
+
+    <div class="form-field">
+      <label>Deliverable file(s)</label>
+      <% if (files && files.length > 0) { %>
+        <% files.forEach(function(f) { %>
+          <div class="file-row">
+            <span><%= f.file_label %></span>
+            <form class="inline-form" method="post"
+                  action="/admin/products/<%= product.id %>/files/<%= f.id %>/delete"
+                  onsubmit="return confirm('Remove this file?');">
+              <button class="btn btn-danger btn-small" type="submit">Remove</button>
+            </form>
+          </div>
+        <% }) %>
+      <% } %>
+      <span class="muted">Add one or more new files below. For a bundle, each child product carries its own file(s) — you don't need to re-upload them here.</span>
+      <input name="files" type="file" multiple />
+      <input name="file_labels" placeholder="Label for the file above (e.g. \"21-Day Flat Tummy — PDF\")" />
+    </div>
+
+    <% if ((product && product.product_type === 'bundle') || !product) { %>
+      <div class="form-field" id="bundle-children-field">
+        <label>Bundle contents (pick the existing products included in this bundle)</label>
+        <div class="checkbox-row">
+          <% allProducts.forEach(function(p) { %>
+            <label>
+              <input type="checkbox" name="bundle_children" value="<%= p.id %>"
+                     <%= bundleChildIds.includes(p.id) ? 'checked' : '' %> />
+              <%= p.title %>
+            </label>
+          <% }) %>
+        </div>
+        <% if (allProducts.length === 0) { %>
+          <span class="muted">No other products yet to bundle — create the individual ebooks/plans first.</span>
+        <% } %>
+      </div>
+    <% } %>
+
+    <% if (product && product.id) { %>
+      <div class="form-field">
+        <label class="checkbox-row">
+          <input type="checkbox" name="is_active" value="1" <%= product.is_active ? 'checked' : '' %> />
+          Visible on the storefront
+        </label>
+      </div>
+    <% } %>
+
+    <div class="form-actions">
+      <button class="btn" type="submit"><%= product && product.id ? 'Save changes' : 'Create product' %></button>
+    </div>
+  </form>
+</section>
+</body>
+</html>

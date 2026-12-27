@@ -12,13 +12,22 @@ multi-file bundles, and tagged meal plans.
 | --- | --- |
 | Server | Node.js + Express |
 | Views | EJS templates, own CSS/JS (no frontend framework) |
-| Database | SQLite via `better-sqlite3`, one file |
+| Database | SQLite via Node's built-in `node:sqlite`, one file (no native addon — see note below) |
 | Hosting | Render (same as PitchIQ) |
 | Payments | Paystack — M-Pesa STK push + Airtel Money + cards via the `mobile_money` channel |
 | Admin alerts | Telegram bot |
 | Buyer alerts | Web Push (optional — skipped silently if VAPID keys aren't set) |
 | Email delivery | Resend (NutriKenya sells individual downloads, so buyers need a link by email, unlike PitchIQ's subscription model) |
 | App install | PWA (manifest + service worker); can be wrapped as an Android app later, same as PitchIQ |
+
+> **Note on SQLite:** this uses Node's built-in `node:sqlite` module, not the
+> `better-sqlite3` npm package. `better-sqlite3`'s native binary — even with
+> no compile step involved at all — segfaulted on Render's runtime; `node:
+> sqlite` is compiled into the Node binary itself, so there's nothing
+> separate that can mismatch between build and runtime. It needs the
+> `--experimental-sqlite` flag on Node 22 (already wired into the npm
+> scripts) and logs a one-line experimental-feature warning on startup —
+> that's expected, not an error.
 
 ## Setup
 
@@ -35,18 +44,36 @@ multi-file bundles, and tagged meal plans.
    npm run seed
    ```
 
-4. **Add real product files.** Drop your PDFs into `uploads/private/` using
-   the same filenames referenced in `db/seed.js` (or edit the seed to match
-   your files). These are never served as static files — every download goes
-   through `/download/:token` so access always passes the expiry check.
+4. **Create your admin account**:
+   ```bash
+   npm run create-admin -- you@example.com "a-strong-password"
+   ```
 
-5. **Add real cover images** to `public/img/covers/` (referenced from the
-   seed as `/img/covers/<name>.jpg`).
-
-6. **Run locally**
+5. **Run locally**
    ```bash
    npm run dev
    ```
+
+6. **Add real catalogue content** by logging in at `/admin/login` and using
+   the admin panel (`/admin`) to create products — upload a cover image and
+   one or more deliverable files per product, right from the browser. The 6
+   sample products from the seed step are placeholders; hide or delete them
+   once your real catalogue is in. (You can still drop files directly into
+   `uploads/private/` / `uploads/covers/` by hand if you'd rather edit
+   `db/seed.js` yourself — the admin panel is just the easier path.)
+
+## Accounts
+
+- **Customers** can create an account (`/signup`) to see their order history
+  and re-send their download email (`/account`) without digging up the
+  original confirmation email. Guest checkout (no account) still works
+  exactly as before — an order is only linked to an account when the buyer
+  was signed in at checkout.
+- **Admins** log in separately at `/admin/login`, using the same `users`
+  table (an account becomes an admin via `npm run create-admin`, not via the
+  signup form). The admin panel lets you create/edit/hide products, upload
+  cover images and deliverable files, and pick a bundle's contents from your
+  existing products.
 
 ## Environment variables
 
@@ -65,6 +92,13 @@ multi-file bundles, and tagged meal plans.
 - **DATABASE_PATH**: on Render, point this at your persistent disk mount
   (e.g. `/data/nutrikenya.db`) — without a disk, SQLite writes are lost on
   every redeploy.
+- **UPLOADS_DIR**: same deal — point this at the same persistent disk (e.g.
+  `/data/uploads`) so cover images and deliverable files you add through the
+  admin panel survive a redeploy too. Render wipes the app's own code
+  directory on every deploy; only the mounted disk persists.
+- **SESSION_SECRET**: a long random string (`openssl rand -hex 32`) used to
+  sign customer/admin login sessions. Set `NODE_ENV=production` on Render too
+  — it's what makes session cookies `secure` (HTTPS-only).
 
 ## Deploying to Render (matching PitchIQ's setup)
 
@@ -72,15 +106,15 @@ multi-file bundles, and tagged meal plans.
 2. Create a new **Web Service** on Render, connect the repo.
 3. Build command: `npm install`. Start command: `npm start`.
 4. Add a **persistent disk** (1 GB is plenty to start), mounted at `/data`.
-   Set `DATABASE_PATH=/data/nutrikenya.db` and store uploaded files under a
-   disk-backed path too if you want them to survive redeploys — either move
-   `uploads/private` onto the same disk, or keep using R2/S3 for files if you
-   outgrow local disk.
-5. Set all the environment variables above in Render's dashboard.
+   Set `DATABASE_PATH=/data/nutrikenya.db` and `UPLOADS_DIR=/data/uploads`.
+5. Set all the environment variables above in Render's dashboard, including
+   `SESSION_SECRET` and `NODE_ENV=production`.
 6. Point your domain's DNS (e.g. via Cloudflare, same as PitchIQ) at the
    Render service.
-7. Run `npm run seed` once via Render's shell (or a one-off job) to
-   initialize the catalogue.
+7. Run `npm run seed` once via Render's Shell tab to initialize the sample
+   catalogue, then `npm run create-admin -- you@example.com "a-strong-password"`
+   to create your admin login. Log in at `/admin/login` and replace the
+   sample products with your real ones.
 
 ## Known limitation (same one flagged for PitchIQ)
 

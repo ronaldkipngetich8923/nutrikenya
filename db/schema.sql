@@ -29,8 +29,27 @@ CREATE TABLE IF NOT EXISTS bundle_items (
   PRIMARY KEY (bundle_product_id, child_product_id)
 );
 
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  phone TEXT,
+  password_hash TEXT NOT NULL,
+  is_admin INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- express-session storage. sid is the session id; expires is an epoch-ms
+-- timestamp so pruning expired rows is a plain integer comparison.
+CREATE TABLE IF NOT EXISTS sessions (
+  sid TEXT PRIMARY KEY,
+  data TEXT NOT NULL,
+  expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions (expires);
+
 CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
+  user_id TEXT REFERENCES users(id),   -- nullable: guest checkout is still allowed
   buyer_email TEXT NOT NULL,
   buyer_phone TEXT,
   total_kes REAL NOT NULL,
