@@ -7,9 +7,9 @@
     "node": "22.x"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "seed": "node db/seed.js"
+    "start": "node --experimental-sqlite server.js",
+    "dev": "node --experimental-sqlite server.js",
+    "seed": "node --experimental-sqlite db/seed.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
