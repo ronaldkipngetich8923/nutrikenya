@@ -95,6 +95,21 @@ a { color: inherit; text-decoration: none; }
 .inline-form { display: inline; }
 .nav-account { display: flex; gap: 16px; align-items: center; font-size: 14px; }
 
+/* ---- "Why choose us" + CTA band (homepage) ---- */
+.why-section { display: flex; align-items: center; gap: 48px; margin: 56px auto; }
+@media (max-width: 720px) { .why-section { flex-direction: column; text-align: center; } }
+.why-copy { flex: 1; }
+.why-copy h2 { font-size: 1.9rem; margin: 0 0 18px; }
+.why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.why-list li { position: relative; padding-left: 30px; color: var(--muted); }
+.why-list li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.why-list li strong { color: var(--ink); }
+.why-mark { flex-shrink: 0; width: 180px; }
+.why-mark svg { width: 100%; height: auto; }
+.cta-band { background: var(--bg); padding: 56px 0; margin-top: 24px; }
+.cta-band h2 { font-size: 1.8rem; margin: 0 0 14px; }
+.cta-band p { max-width: 640px; margin: 0 auto; }
+
 /* ---- Trust bar: payment reassurance + accepted-method badges ---- */
 .trust-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 28px; }
 @media (max-width: 640px) { .trust-bar { grid-template-columns: 1fr; } }
