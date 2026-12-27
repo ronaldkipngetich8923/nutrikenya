@@ -5,9 +5,8 @@
 <%- include('partials/header') %>
 
 <% if (heroProduct) { %>
+<div class="container reset-hero-wrap">
 <section class="reset-hero">
-  <div class="reset-hero-bg-left" aria-hidden="true"></div>
-  <div class="reset-hero-inner container">
   <div class="reset-hero-left">
     <p class="reset-hero-kicker">NutriKenya</p>
     <h1><%= heroProduct.title %></h1>
@@ -50,8 +49,8 @@
       </g>
     </svg>
   </div>
-  </div>
 </section>
+</div>
 <% } else { %>
 <section class="hero">
   <div class="container">
