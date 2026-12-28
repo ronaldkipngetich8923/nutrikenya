@@ -1,4 +1,5 @@
 const express = require("express");
+const { randomUUID } = require("crypto");
 const db = require("../db");
 const { verifyTransaction } = require("../lib/paystack");
 const { confirmReference } = require("../lib/orderFulfillment");
@@ -49,6 +50,45 @@ router.get("/about", (req, res) => {
 
 router.get("/contact", (req, res) => {
   res.render("contact", { title: "Contact — NutriKenya" });
+});
+
+router.get("/privacy-policy", (req, res) => {
+  res.render("privacy-policy", { title: "Privacy Policy — NutriKenya" });
+});
+
+router.get("/terms", (req, res) => {
+  res.render("terms", { title: "Terms — NutriKenya" });
+});
+
+// Footer newsletter signup -- stores the subscriber and bounces back to
+// wherever the form was submitted from, with a flag the footer uses to
+// show a confirmation instead of silently doing nothing.
+router.post("/subscribe", (req, res) => {
+  const email = (req.body.email || "").trim().toLowerCase();
+  const firstName = (req.body.first_name || "").trim();
+  const back = req.get("referer") || "/";
+  const redirectTo = (flag) => {
+    const sep = back.includes("?") ? "&" : "?";
+    res.redirect(`${back.split("#")[0]}${sep}subscribed=${flag}`);
+  };
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return redirectTo("invalid");
+  }
+
+  try {
+    db.prepare("INSERT INTO subscribers (id, first_name, email) VALUES (?, ?, ?)").run(
+      randomUUID(),
+      firstName || null,
+      email
+    );
+  } catch (err) {
+    // UNIQUE constraint -- already subscribed is still a success from the
+    // visitor's point of view, anything else we log and still redirect.
+    if (!/UNIQUE/i.test(err.message)) console.error("subscribe:", err.message);
+  }
+
+  redirectTo("1");
 });
 
 router.get("/products/:slug", (req, res) => {

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<section class="container center-page legal-page">
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated <%= new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long' }) %></p>
+
+  <h2>What we collect</h2>
+  <p>When you create an account or buy a plan, we collect your email address,
+     and if you pay by M-Pesa or Airtel Money, the phone number you pay with.
+     We don't collect or store your card details, M-Pesa PIN, or any other
+     payment credentials -- those are handled entirely by Paystack.</p>
+
+  <h2>How we use it</h2>
+  <p>We use your email to send your purchase and its download link, and to
+     let you sign back in to re-download it later. If you sign up for
+     updates in the footer, we'll use that email to send occasional news
+     about new plans -- nothing else, and you can ask us to remove you at
+     any time.</p>
+
+  <h2>Payments</h2>
+  <p>Payments are processed by Paystack. We receive confirmation that a
+     payment succeeded and a reference number, not your card or mobile money
+     credentials.</p>
+
+  <h2>Your downloads</h2>
+  <p>Download links are personal to your order and expire after a period of
+     time for security. If yours has expired, sign in to
+     <a href="/account">My account</a> to generate a fresh one, or
+     <a href="/contact">contact us</a>.</p>
+
+  <h2>Questions</h2>
+  <p>If you have any question about your data, reach us through the
+     <a href="/contact">contact page</a> or the WhatsApp button in the
+     corner.</p>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>

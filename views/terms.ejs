@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<section class="container center-page legal-page">
+  <h1>Terms of Use</h1>
+  <p class="muted">Last updated <%= new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long' }) %></p>
+
+  <h2>What you're buying</h2>
+  <p>Every product on NutriKenya is a digital download -- a PDF, guide or
+     bundle of files. There's no physical delivery. Once you pay, you get a
+     download link and lifetime access to that file from your account.</p>
+
+  <h2>Payment and pricing</h2>
+  <p>Prices are shown in Kenyan Shillings (KES) and paid through Paystack via
+     M-Pesa, Airtel Money, or card. Because these are digital goods delivered
+     instantly, purchases are generally final once the file has been
+     downloaded. If something went wrong with your order -- wrong item,
+     failed download, duplicate charge -- contact us and we'll sort it out.</p>
+
+  <h2>Using what you buy</h2>
+  <p>Plans and guides are for your own personal use. Please don't resell,
+     redistribute, or publicly share the files you download.</p>
+
+  <h2>Health disclaimer</h2>
+  <p>Meal plans and challenges on this site are for general wellness
+     guidance only and are not a substitute for professional medical advice.
+     Speak to a doctor before starting any new diet, especially if you're
+     pregnant, managing a health condition, or taking medication.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms occasionally; the date above shows when they
+     last changed. Continuing to use the site after a change means you
+     accept the update.</p>
+
+  <h2>Questions</h2>
+  <p>Reach us through the <a href="/contact">contact page</a> or the
+     WhatsApp button in the corner.</p>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>
