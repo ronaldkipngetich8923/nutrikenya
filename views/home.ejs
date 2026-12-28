@@ -145,11 +145,7 @@
   <div class="product-grid">
     <% products.forEach(function(p) { %>
       <a class="product-card" href="/products/<%= p.slug %>">
-        <div class="product-cover" style="background-image:url('<%= p.cover_image_url || '' %>')">
-          <span class="badge badge-<%= p.product_type %>">
-            <%= p.product_type.replace('_', ' ') %><% if (p.product_type === 'challenge' && p.duration_days) { %> &middot; <%= p.duration_days %> days<% } %>
-          </span>
-        </div>
+        <div class="product-cover" style="background-image:url('<%= p.cover_image_url || '' %>')"></div>
         <div class="product-body">
           <h3><%= p.title %></h3>
           <p class="muted"><%= p.description %></p>
