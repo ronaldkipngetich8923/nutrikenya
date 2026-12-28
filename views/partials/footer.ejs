@@ -1,7 +1,10 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-brand-col">
-      <a href="/" class="footer-brand">NutriKenya</a>
+      <a href="/" class="footer-brand">
+        <img src="/img/logo.png" alt="NutriKenya" class="brand-logo" />
+        <span>NutriKenya</span>
+      </a>
       <p class="footer-tagline">Kenyan meal plans, challenges &amp; eBooks for every goal.</p>
       <% if (process.env.FACEBOOK_URL || process.env.INSTAGRAM_URL || process.env.TWITTER_URL || process.env.LINKEDIN_URL) { %>
         <div class="footer-social">

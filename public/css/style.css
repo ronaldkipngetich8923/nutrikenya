@@ -12,7 +12,8 @@ a { color: inherit; text-decoration: none; }
 
 .site-header { background: #fff; border-bottom: 1px solid #eee; }
 .header-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
-.brand { font-weight: 700; font-size: 20px; color: var(--green); }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; color: var(--green); }
+.brand-logo { height: 34px; width: auto; display: block; }
 
 .hero { background: rgba(30,122,76,0.06); padding: 56px 0; text-align: center; }
 .hero h1 { font-size: 28px; margin-bottom: 12px; }
@@ -88,7 +89,8 @@ a { color: inherit; text-decoration: none; }
 .footer-col h3 { color: var(--ink); font-size: .95rem; margin: 0 0 2px; }
 .footer-col a { color: var(--muted); }
 .footer-col a:hover { color: var(--green); }
-.footer-brand { font-weight: 800; font-size: 1.3rem; color: var(--green-dark, #145C38) !important; }
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; color: var(--green-dark, #145C38) !important; }
+.footer-brand .brand-logo { height: 44px; }
 .footer-tagline { margin: 2px 0 4px; max-width: 220px; }
 .footer-social { display: flex; gap: 8px; margin-top: 4px; }
 .footer-social a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #1a1a1a; color: #fff !important; font-size: 11px; font-weight: 800; }
