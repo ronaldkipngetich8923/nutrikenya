@@ -60,7 +60,67 @@
 </section>
 <% } %>
 
+<section class="container intro-section">
+  <h2 class="intro-title">NutriKenya &mdash; Your Hub for Healthy Kenyan Meal Plans &amp; Recipes</h2>
+  <p class="intro-tagline">Eat Well. Live Better. Celebrate Kenyan Food.</p>
+  <p class="intro-copy">
+    Welcome to NutriKenya, built for anyone who wants to eat better without giving up the meals
+    they grew up on. Every plan, challenge and guide is written around real Kenyan ingredients and
+    everyday budgets &mdash; whether you're a busy professional, a parent cooking for the whole family,
+    a student watching costs, or working toward a specific fitness goal.
+  </p>
+</section>
+
+<section class="container feature-row">
+  <div class="feature-visual" aria-hidden="true">
+    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="312" height="252" rx="18" fill="#eafbf1" />
+      <circle cx="160" cy="104" r="62" fill="#1E7A4C" />
+      <path d="M160 70 C178 70 192 84 192 102 C192 116 182 126 170 130 L170 142 C170 146 166 150 162 150 L158 150 C154 150 150 146 150 142 L150 130 C138 126 128 116 128 102 C128 84 142 70 160 70 Z"
+            fill="#eafbf1" />
+      <circle cx="160" cy="92" r="9" fill="#1E7A4C" />
+      <rect x="40" y="186" width="98" height="52" rx="10" fill="#fff" stroke="#e3f3ea" stroke-width="2" />
+      <text x="89" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#145C38">Weight Loss</text>
+      <text x="89" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#145C38">Meal Plans</text>
+      <rect x="182" y="186" width="98" height="52" rx="10" fill="#fff" stroke="#e3f3ea" stroke-width="2" />
+      <text x="231" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#145C38">Budget</text>
+      <text x="231" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#145C38">Friendly</text>
+    </svg>
+  </div>
+  <div class="feature-copy">
+    <h2>Find Your Perfect Plan</h2>
+    <p class="muted">
+      Match a plan to your own health and wellness goal &mdash; every tag below filters the
+      catalogue below instantly.
+    </p>
+    <div class="feature-tags">
+      <a class="chip" href="/?tag=keto">Weight loss</a>
+      <a class="chip" href="/?tag=diabetes">Diabetes-friendly</a>
+      <a class="chip" href="/?tag=pregnancy">Pregnancy-safe</a>
+      <a class="chip" href="/?tag=family">Family meals</a>
+      <a class="chip" href="/?tag=budget">Budget</a>
+      <a class="chip" href="/?tag=professionals">Busy professionals</a>
+    </div>
+  </div>
+</section>
+
+<section class="container trust-row">
+  <div class="trust-box">
+    <p>Pay easily with M-Pesa, Airtel Money &amp; cards.<br>Instant download. Lifetime access.</p>
+  </div>
+  <div class="trust-box trust-box-badges">
+    <p class="trust-secured">Secured by Paystack</p>
+    <div class="trust-badges">
+      <span class="trust-badge">Airtel Money</span>
+      <span class="trust-badge">Mastercard</span>
+      <span class="trust-badge">Visa</span>
+      <span class="trust-badge">M-Pesa</span>
+    </div>
+  </div>
+</section>
+
 <section id="catalogue" class="container">
+  <h2 class="catalogue-title">Choose Your Plan, Start Your Transformation</h2>
   <div class="filters">
     <a class="chip <%= activeType === '' ? 'active' : '' %>" href="/?tag=<%= activeTag %>">All</a>
     <% types.forEach(function(t) { %>
