@@ -17,6 +17,23 @@
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
+    // Smooth scrolling, enabled only after the page has finished loading
+    // and settled wherever it's going to land (the top, or a #catalogue
+    // anchor from a filter click). Turning it on up front made the browser
+    // animate that initial landing too -- glide down from the hero instead
+    // of just being there -- so it's switched on a beat after load instead,
+    // once there's nothing left to land on. Everything scrolled after that
+    // (keyboard, in-page links, programmatic scrolls) is smooth.
+    if (!prefersReduced) {
+      var enableSmooth = function () {
+        requestAnimationFrame(function () {
+          document.documentElement.style.scrollBehavior = "smooth";
+        });
+      };
+      if (document.readyState === "complete") enableSmooth();
+      else window.addEventListener("load", enableSmooth);
+    }
+
     var revealEls = document.querySelectorAll(".reveal");
     if (!revealEls.length) return;
 
