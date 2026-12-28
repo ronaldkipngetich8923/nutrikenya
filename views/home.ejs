@@ -11,7 +11,12 @@
     <p class="reset-hero-kicker">NutriKenya</p>
     <h1><%= heroProduct.title %></h1>
     <p class="reset-hero-sub">A step-by-step plan using real Kenyan meals</p>
-    <p class="reset-hero-stages">Sugar Detox &rarr; No-Carb Reset &rarr; Flat-Tummy Focus &rarr; Lasting Rhythm</p>
+    <p class="reset-hero-stages">
+      <span>Sugar Detox</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
+      <span>No-Carb Reset</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
+      <span>Flat-Tummy Focus</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
+      <span>Lasting Rhythm</span>
+    </p>
     <div class="reset-hero-ctas">
       <a class="btn btn-pill" href="/products/<%= heroProduct.slug %>">Start my 90-day reset</a>
       <a class="btn btn-pill btn-outline" href="/products/<%= heroProduct.slug %>">See what's inside</a>
