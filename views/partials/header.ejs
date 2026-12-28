@@ -9,6 +9,9 @@
       <a href="/contact">Contact</a>
       <% if (typeof user !== 'undefined' && user) { %>
         <a href="/account">My account</a>
+        <% if (user.is_admin) { %>
+          <a href="/admin">Admin</a>
+        <% } %>
         <form class="inline-form" method="post" action="/logout">
           <button class="btn btn-secondary btn-small" type="submit">Log out</button>
         </form>
