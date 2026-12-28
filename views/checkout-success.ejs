@@ -12,8 +12,18 @@
     <p class="muted">Still nothing after a few minutes? Use the WhatsApp button in the corner and quote your order reference.</p>
   <% } else { %>
     <h1>Payment received 🎉</h1>
-    <p>Check your email for your download link<% if (reference) { %> (ref: <%= reference %>)<% } %>.
-       It can take up to a minute to arrive.</p>
+    <% if (typeof downloads !== 'undefined' && downloads.length > 0) { %>
+      <p>Your file<%= downloads.length > 1 ? 's are' : ' is' %> ready<% if (reference) { %> (ref: <%= reference %>)<% } %>:</p>
+      <ul class="download-list">
+        <% downloads.forEach(function(d) { %>
+          <li><a href="/download/<%= d.download_token %>">Download: <%= d.file_label %></a></li>
+        <% }) %>
+      </ul>
+      <p class="muted">We've also emailed this link to you, and it stays available any time under "My account".</p>
+    <% } else { %>
+      <p>Your download is being prepared<% if (reference) { %> (ref: <%= reference %>)<% } %>.
+         It'll also appear under "My account" within a minute.</p>
+    <% } %>
     <p class="muted">Didn't get it? Use the WhatsApp button in the corner and quote your order reference.</p>
   <% } %>
 </section>

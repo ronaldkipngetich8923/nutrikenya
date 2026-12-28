@@ -9,24 +9,35 @@
   <p class="muted">Signed in as <%= user.email %></p>
 
   <% if (typeof resent !== 'undefined' && resent) { %>
-    <p class="disclaimer">Resent — check your email for the download links.</p>
+    <p class="disclaimer">Fresh download links are ready below (we also tried to email them).</p>
   <% } %>
 
   <% if (orders.length === 0) { %>
     <p class="muted center">No orders yet. <a href="/#catalogue">Browse the catalogue</a>.</p>
   <% } %>
 
-  <% orders.forEach(function(o) { %>
+  <% orders.forEach(function(o) {
+       const downloads = (typeof downloadsByOrder !== 'undefined' && downloadsByOrder[o.id]) || [];
+  %>
     <div class="order-card">
       <div>
         <strong><%= o.items_label || 'Order' %></strong>
         <p class="muted">KES <%= o.total_kes.toLocaleString() %> &middot; <%= new Date(o.created_at).toLocaleDateString() %></p>
+        <% if (o.payment_status === 'paid' && downloads.length > 0) { %>
+          <ul class="download-list">
+            <% downloads.forEach(function(d) { %>
+              <li><a href="/download/<%= d.download_token %>">Download: <%= d.file_label %></a></li>
+            <% }) %>
+          </ul>
+        <% } else if (o.payment_status === 'paid') { %>
+          <p class="muted">No download link yet — tap "Get download links" to generate one.</p>
+        <% } %>
       </div>
       <div>
         <span class="order-status <%= o.payment_status %>"><%= o.payment_status %></span>
         <% if (o.payment_status === 'paid') { %>
           <form class="inline-form" method="post" action="/account/orders/<%= o.id %>/resend">
-            <button class="btn btn-secondary btn-small" type="submit">Resend download email</button>
+            <button class="btn btn-secondary btn-small" type="submit"><%= downloads.length > 0 ? 'Refresh links' : 'Get download links' %></button>
           </form>
         <% } %>
       </div>

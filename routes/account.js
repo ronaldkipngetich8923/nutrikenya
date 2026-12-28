@@ -14,7 +14,39 @@ router.get("/", requireAuth, (req, res) => {
     )
     .all(req.user.id);
 
-  res.render("account", { title: "Your account", orders, resent: req.query.resent === "1" });
+  // Pull any already-issued, still-valid download links directly from the
+  // deliveries table, so a customer can download their file right here even
+  // if the confirmation email never arrived (e.g. email isn't configured).
+  const downloadsByOrder = {};
+  if (orders.length > 0) {
+    const placeholders = orders.map(() => "?").join(",");
+    const rows = db
+      .prepare(
+        `SELECT d.*, oi.order_id FROM deliveries d
+         JOIN order_items oi ON oi.id = d.order_item_id
+         WHERE oi.order_id IN (${placeholders}) AND d.expires_at > datetime('now')
+         ORDER BY d.sent_at DESC`
+      )
+      .all(...orders.map((o) => o.id));
+    const seenLabelsByOrder = {};
+    for (const row of rows) {
+      if (!downloadsByOrder[row.order_id]) {
+        downloadsByOrder[row.order_id] = [];
+        seenLabelsByOrder[row.order_id] = new Set();
+      }
+      // Rows are newest-first; keep only the freshest (still-valid) token per file label.
+      if (seenLabelsByOrder[row.order_id].has(row.file_label)) continue;
+      seenLabelsByOrder[row.order_id].add(row.file_label);
+      downloadsByOrder[row.order_id].push(row);
+    }
+  }
+
+  res.render("account", {
+    title: "Your account",
+    orders,
+    downloadsByOrder,
+    resent: req.query.resent === "1",
+  });
 });
 
 router.post("/orders/:orderId/resend", requireAuth, async (req, res) => {

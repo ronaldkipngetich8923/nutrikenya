@@ -96,10 +96,36 @@ router.get("/checkout/success", async (req, res) => {
       console.error("checkout/success confirm:", err.message);
     }
   }
+
+  // Show the download links directly on this page -- don't make the
+  // customer depend on an email that may never arrive (e.g. no email
+  // provider configured).
+  let downloads = [];
+  if (state === "paid" && reference) {
+    const order = db.prepare("SELECT * FROM orders WHERE paystack_reference = ?").get(reference);
+    if (order) {
+      downloads = db
+        .prepare(
+          `SELECT d.* FROM deliveries d
+           JOIN order_items oi ON oi.id = d.order_item_id
+           WHERE oi.order_id = ? AND d.expires_at > datetime('now')
+           ORDER BY d.sent_at DESC`
+        )
+        .all(order.id);
+      const seen = new Set();
+      downloads = downloads.filter((d) => {
+        if (seen.has(d.file_label)) return false;
+        seen.add(d.file_label);
+        return true;
+      });
+    }
+  }
+
   res.render("checkout-success", {
     title: "Payment received",
     reference,
     pending: state !== "paid",
+    downloads,
   });
 });
 
