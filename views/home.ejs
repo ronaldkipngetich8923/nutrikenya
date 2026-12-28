@@ -99,12 +99,12 @@
       catalogue below instantly.
     </p>
     <div class="feature-tags">
-      <a class="chip" href="/?tag=keto">Weight loss</a>
-      <a class="chip" href="/?tag=diabetes">Diabetes-friendly</a>
-      <a class="chip" href="/?tag=pregnancy">Pregnancy-safe</a>
-      <a class="chip" href="/?tag=family">Family meals</a>
-      <a class="chip" href="/?tag=budget">Budget</a>
-      <a class="chip" href="/?tag=professionals">Busy professionals</a>
+      <a class="chip" href="/?tag=keto#catalogue">Weight loss</a>
+      <a class="chip" href="/?tag=diabetes#catalogue">Diabetes-friendly</a>
+      <a class="chip" href="/?tag=pregnancy#catalogue">Pregnancy-safe</a>
+      <a class="chip" href="/?tag=family#catalogue">Family meals</a>
+      <a class="chip" href="/?tag=budget#catalogue">Budget</a>
+      <a class="chip" href="/?tag=professionals#catalogue">Busy professionals</a>
     </div>
   </div>
 </section>
@@ -127,16 +127,16 @@
 <section id="catalogue" class="container">
   <h2 class="catalogue-title">Choose Your Plan, Start Your Transformation</h2>
   <div class="filters">
-    <a class="chip <%= activeType === '' ? 'active' : '' %>" href="/?tag=<%= activeTag %>">All</a>
+    <a class="chip <%= activeType === '' ? 'active' : '' %>" href="/?tag=<%= activeTag %>#catalogue">All</a>
     <% types.forEach(function(t) { %>
-      <a class="chip <%= activeType === t ? 'active' : '' %>" href="/?type=<%= t %>&tag=<%= activeTag %>">
+      <a class="chip <%= activeType === t ? 'active' : '' %>" href="/?type=<%= t %>&tag=<%= activeTag %>#catalogue">
         <%= t.replace('_', ' ') %>
       </a>
     <% }) %>
     <span class="sep">|</span>
     <% tags.forEach(function(tag) { %>
       <a class="chip tag <%= activeTag === tag ? 'active' : '' %>"
-         href="/?type=<%= activeType %>&tag=<%= activeTag === tag ? '' : tag %>">
+         href="/?type=<%= activeType %>&tag=<%= activeTag === tag ? '' : tag %>#catalogue">
         <%= tag %>
       </a>
     <% }) %>
