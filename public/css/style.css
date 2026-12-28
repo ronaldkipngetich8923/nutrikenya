@@ -38,13 +38,8 @@ a { color: inherit; text-decoration: none; }
 .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 @media (max-width: 760px) { .feature-row { flex-direction: column; text-align: center; padding: 32px 0; } .feature-tags { justify-content: center; } }
 
-.trust-row { display: flex; gap: 20px; padding: 8px 0 40px; flex-wrap: wrap; }
-.trust-box { flex: 1 1 280px; background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 24px; display: flex; align-items: center; justify-content: center; text-align: center; }
-.trust-box p { margin: 0; font-weight: 600; }
-.trust-box-badges { flex-direction: column; gap: 12px; }
-.trust-secured { color: var(--muted); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-.trust-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.trust-badge { background: var(--bg); border: 1px solid #e3e3e3; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--ink); }
+/* Homepage reuses the same .trust-bar / .pay-brand system as the product
+   page (defined further below) so the colored payment badges match. */
 
 .catalogue-title { text-align: center; font-size: clamp(1.4rem, 2.8vw, 1.9rem); margin: 8px 0 0; }
 
