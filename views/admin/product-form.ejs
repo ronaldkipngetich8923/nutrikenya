@@ -86,11 +86,10 @@
         <% files.forEach(function(f) { %>
           <div class="file-row">
             <span><%= f.file_label %></span>
-            <form class="inline-form" method="post"
-                  action="/admin/products/<%= product.id %>/files/<%= f.id %>/delete"
-                  onsubmit="return confirm('Remove this file?');">
-              <button class="btn btn-danger btn-small" type="submit">Remove</button>
-            </form>
+            <button class="btn btn-danger btn-small" type="submit"
+                    formaction="/admin/products/<%= product.id %>/files/<%= f.id %>/delete"
+                    formnovalidate
+                    onclick="return confirm('Remove this file?');">Remove</button>
           </div>
         <% }) %>
       <% } %>
