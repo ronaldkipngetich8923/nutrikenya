@@ -245,9 +245,10 @@ html { scroll-behavior: smooth; }
 
 /* Scroll-reveal is only used on supporting/marketing sections -- never on
    the product grid itself, so a JS failure can't hide anything a customer
-   actually needs to see or buy. */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.revealed { opacity: 1; transform: translateY(0); }
+   actually needs to see or buy. Opacity-only: no vertical travel, so the
+   section never visibly moves against the direction you're scrolling. */
+.reveal { opacity: 0; transition: opacity .5s ease; }
+.reveal.revealed { opacity: 1; }
 
 .product-cover { overflow: hidden; transition: transform .5s ease; }
 .product-card:hover .product-cover { transform: scale(1.05); }
