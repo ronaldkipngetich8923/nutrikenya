@@ -1,8 +1,6 @@
-// Small, cheap-by-design UI polish: scroll-reveal for sections, and a
-// scrolled/elevated header. Everything else (hover lift, floating hero
-// mockup, button transitions, WhatsApp pulse) is pure CSS -- this file only
-// handles the two things that genuinely need JS. No-ops entirely for
-// people with prefers-reduced-motion set.
+// Small, cheap-by-design UI polish: a scrolled/elevated header, and smooth
+// scrolling for normal in-page scrolling. No page-load/page-switch
+// animation of any kind -- content is simply there as soon as it renders.
 (function () {
   try {
     var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,44 +31,8 @@
       if (document.readyState === "complete") enableSmooth();
       else window.addEventListener("load", enableSmooth);
     }
-
-    var revealEls = document.querySelectorAll(".reveal");
-    if (!revealEls.length) return;
-
-    // Reduced motion, or no IntersectionObserver support: just show
-    // everything immediately rather than leaving it permanently hidden.
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      revealEls.forEach(function (el) { el.classList.add("revealed"); });
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    revealEls.forEach(function (el) {
-      observer.observe(el);
-    });
-
-    // Safety net: whatever happens with the observer, never leave a
-    // section invisible for more than a couple of seconds.
-    setTimeout(function () {
-      revealEls.forEach(function (el) { el.classList.add("revealed"); });
-    }, 2500);
   } catch (err) {
-    // If anything above throws, fall back to showing every .reveal
-    // section rather than risk hiding real content behind a JS bug.
-    document.querySelectorAll(".reveal").forEach(function (el) {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-    });
+    // No-op: header elevation and smooth scroll are cosmetic only, never
+    // worth letting an error here affect anything else on the page.
   }
 })();
