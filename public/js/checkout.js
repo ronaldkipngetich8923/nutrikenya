@@ -171,6 +171,12 @@ if (form && box) {
       window.location.href = order.url;
       return;
     }
+    // Our own dialog is a native <dialog>, which renders in the browser's
+    // "top layer" -- above everything else, including Paystack's injected
+    // card-entry iframe, however high its z-index is set. So we have to
+    // close ours before Paystack's popup opens, and only reopen it if the
+    // customer backs out or something goes wrong.
+    box.close();
     try {
       const popup = new window.PaystackPop();
       popup.resumeTransaction(order.accessCode, {
@@ -178,13 +184,18 @@ if (form && box) {
           window.location.href = `/checkout/success?reference=${encodeURIComponent(order.reference)}`;
         },
         onCancel: () => {
-          /* customer closed Paystack's popup -- leave our dialog as it was */
+          waiting += 1; // this reopen shouldn't resume any stale M-Pesa/Airtel poll
+          show("card");
+          if (!box.open) box.showModal();
         },
         onError: () => {
           window.location.href = order.url;
         },
       });
     } catch (err) {
+      waiting += 1;
+      show("card");
+      if (!box.open) box.showModal();
       window.location.href = order.url;
     }
   });
