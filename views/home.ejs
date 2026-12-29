@@ -149,7 +149,10 @@
         <div class="product-body">
           <h3><%= p.title %></h3>
           <p class="muted"><%= p.description %></p>
-          <p class="price">KES <%= p.price_kes.toLocaleString() %></p>
+          <span class="btn-cta">
+            <span class="btn-cta-label">Get this plan</span>
+            <span class="btn-cta-price">KES <%= p.price_kes.toLocaleString() %></span>
+          </span>
         </div>
       </a>
     <% }) %>
