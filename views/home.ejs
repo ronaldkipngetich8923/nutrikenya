@@ -153,6 +153,28 @@
   <% } %>
 </section>
 
+<% if (testimonials.length > 0) { %>
+<section class="container testimonials-section">
+  <h2 class="section-title-center">What our customers say</h2>
+  <% if (overallRating) { %>
+    <p class="star-rating center-rating">
+      <span class="stars" aria-hidden="true"><%= '★'.repeat(Math.round(overallRating.average)) %><%= '☆'.repeat(5 - Math.round(overallRating.average)) %></span>
+      <strong><%= overallRating.average %></strong>
+      <span class="muted">from <%= overallRating.count %> review<%= overallRating.count === 1 ? '' : 's' %></span>
+    </p>
+  <% } %>
+  <div class="testimonial-grid">
+    <% testimonials.forEach(function(t) { %>
+      <div class="testimonial-card">
+        <p class="stars" aria-hidden="true"><%= '★'.repeat(t.rating) %><%= '☆'.repeat(5 - t.rating) %></p>
+        <p class="testimonial-body">&ldquo;<%= t.body %>&rdquo;</p>
+        <p class="testimonial-author"><%= t.author_name %><%= t.author_location ? ', ' + t.author_location : '' %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
 <section class="container why-section">
   <div class="why-copy">
     <h2>Why choose NutriKenya?</h2>
@@ -175,6 +197,84 @@
         <path d="M206 22 L206 60 Q206 70 196 72" />
       </g>
     </svg>
+  </div>
+</section>
+
+<section class="container compare-section">
+  <h2 class="section-title-center">Why not just wing it yourself?</h2>
+  <p class="muted center-sub">A free plan off Google is free for a reason. Here's the difference.</p>
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="compare-col-us">NutriKenya</th>
+          <th>Winging it / a free plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Built around real Kenyan foods &amp; prices</td>
+          <td class="compare-col-us"><span class="compare-yes" aria-hidden="true">&check;</span></td>
+          <td><span class="compare-no" aria-hidden="true">&cross;</span></td>
+        </tr>
+        <tr>
+          <td>Written for your specific goal (keto, pregnancy, budget, family&hellip;)</td>
+          <td class="compare-col-us"><span class="compare-yes" aria-hidden="true">&check;</span></td>
+          <td class="muted">One-size-fits-all</td>
+        </tr>
+        <tr>
+          <td>Clear day-by-day structure, not just a recipe list</td>
+          <td class="compare-col-us"><span class="compare-yes" aria-hidden="true">&check;</span></td>
+          <td><span class="compare-no" aria-hidden="true">&cross;</span></td>
+        </tr>
+        <tr>
+          <td>Pay once with M‑Pesa, keep it for life</td>
+          <td class="compare-col-us"><span class="compare-yes" aria-hidden="true">&check;</span></td>
+          <td class="muted">Scattered across apps/subscriptions</td>
+        </tr>
+        <tr>
+          <td>Real support if you have a question</td>
+          <td class="compare-col-us"><span class="compare-yes" aria-hidden="true">&check;</span></td>
+          <td><span class="compare-no" aria-hidden="true">&cross;</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="container objections-section">
+  <h2 class="section-title-center">Still on the fence?</h2>
+  <div class="objection-grid">
+    <div class="objection-card">
+      <h3>"I've tried diets before and they didn't stick."</h3>
+      <p class="muted">Most plans fail because they're built around food you don't normally eat. These are
+         built entirely around Kenyan meals you already know how to cook &mdash; nothing imported, nothing exotic.</p>
+    </div>
+    <div class="objection-card">
+      <h3>"I don't have time to cook something complicated."</h3>
+      <p class="muted">Every recipe is sized for a real weekday schedule &mdash; quick, practical meals,
+         not hour-long prep.</p>
+    </div>
+    <div class="objection-card">
+      <h3>"Is this actually safe for me?"</h3>
+      <p class="muted">These are general wellness guides, not medical treatment. If you're pregnant,
+         managing a condition, or on medication, check with your doctor first &mdash; plans for those
+         situations say so clearly on the product page.</p>
+    </div>
+    <div class="objection-card">
+      <h3>"What if I'm still not sure it's for me?"</h3>
+      <p class="muted">Start small: the 14-Day Challenge is the lowest-cost way to see how it fits your
+         routine before putting money toward the full 90-Day Reset.</p>
+    </div>
+  </div>
+  <div class="offer-banner">
+    <div>
+      <h3>Get more for less with the Fitness Starter Bundle</h3>
+      <p class="muted">The 21-Day Flat Tummy Challenge and the Kenyan Keto Meal Plan together, at a
+         lower price than buying them one at a time.</p>
+    </div>
+    <a class="btn btn-pill" href="/products/fitness-starter-bundle">See the bundle price</a>
   </div>
 </section>
 

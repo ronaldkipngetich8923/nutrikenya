@@ -14,6 +14,15 @@ function parseProduct(row) {
   return { ...row, audience_tags: JSON.parse(row.audience_tags || "[]") };
 }
 
+// Real customer testimonials only -- never fabricated. Returns null when
+// there's nothing published yet, so callers can simply skip rendering the
+// rating/testimonial UI rather than showing an invented number.
+function ratingSummary(rows) {
+  if (rows.length === 0) return null;
+  const average = rows.reduce((sum, r) => sum + r.rating, 0) / rows.length;
+  return { average: Math.round(average * 10) / 10, count: rows.length };
+}
+
 router.get("/", (req, res) => {
   const { type, tag } = req.query;
   let sql = "SELECT * FROM products WHERE is_active = 1";
@@ -33,6 +42,14 @@ router.get("/", (req, res) => {
     .prepare("SELECT * FROM products WHERE slug = '90-day-kenya-body-reset' AND is_active = 1")
     .get();
 
+  const testimonials = db
+    .prepare("SELECT * FROM testimonials WHERE is_published = 1 AND product_id IS NULL ORDER BY created_at DESC LIMIT 6")
+    .all();
+  // Site-wide rating badge draws on every published testimonial (general
+  // and product-specific), not just the homepage ones -- a real customer's
+  // 5-star review of one product still speaks to the site as a whole.
+  const allRatings = db.prepare("SELECT rating FROM testimonials WHERE is_published = 1").all();
+
   res.render("home", {
     title: "NutriKenya — Meal Plans, Challenges & eBooks",
     products,
@@ -41,6 +58,8 @@ router.get("/", (req, res) => {
     activeType: type || "",
     activeTag: tag || "",
     heroProduct: heroProductRow ? parseProduct(heroProductRow) : null,
+    testimonials,
+    overallRating: ratingSummary(allRatings),
   });
 });
 
@@ -114,12 +133,20 @@ router.get("/products/:slug", (req, res) => {
 
   const showsMedicalDisclaimer = product.audience_tags.some((t) => CONDITION_TAGS.has(t));
 
+  const productTestimonials = db
+    .prepare("SELECT * FROM testimonials WHERE is_published = 1 AND product_id = ? ORDER BY rating DESC, created_at DESC")
+    .all(product.id);
+
   res.render("product", {
     title: product.title,
     product,
     bundleChildren,
     savings: individualTotal - product.price_kes,
     showsMedicalDisclaimer,
+    productRating: ratingSummary(productTestimonials),
+    // The single best review, shown as a quote directly above the buy
+    // button -- only when a real one exists for this product.
+    featuredTestimonial: productTestimonials[0] || null,
   });
 });
 

@@ -297,3 +297,63 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
 #catalogue { scroll-margin-top: 76px; }
 
 .product-cover { overflow: hidden; }
+
+/* ---- Star ratings (product page, homepage) ---- */
+.stars { color: var(--amber); letter-spacing: 1px; margin: 0; }
+.star-rating { display: flex; align-items: center; gap: 6px; margin: 6px 0 14px; }
+.star-rating .stars { font-size: 1rem; }
+.center-rating { justify-content: center; margin: 0 0 32px; }
+
+/* ---- Review quote above the buy button (product page) ---- */
+.review-quote {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  background: #fafdfb;
+  border-left: 3px solid var(--green);
+  border-radius: 0 10px 10px 0;
+}
+.review-quote .stars { font-size: .9rem; display: block; margin-bottom: 6px; }
+.review-quote p { margin: 0 0 8px; font-style: italic; color: var(--ink); }
+.review-quote cite { font-style: normal; font-weight: 600; color: var(--muted); font-size: .9rem; }
+
+/* ---- Testimonials section (homepage) ---- */
+.section-title-center { text-align: center; font-family: var(--font-heading); font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0 0 8px; }
+.center-sub { text-align: center; margin: 0 0 32px; }
+.testimonials-section { margin: 64px auto; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 24px; }
+.testimonial-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 20px; }
+.testimonial-card .stars { display: block; font-size: 1rem; margin-bottom: 10px; }
+.testimonial-body { font-style: italic; color: var(--ink); margin: 0 0 12px; }
+.testimonial-author { font-weight: 700; color: var(--green-dark, #145C38); margin: 0; font-size: .92rem; }
+
+/* ---- Side-by-side comparison chart (homepage) ---- */
+.compare-section { margin: 64px auto; }
+.compare-table-wrap { overflow-x: auto; margin-top: 24px; }
+.compare-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; min-width: 480px; }
+.compare-table th, .compare-table td { text-align: center; padding: 14px 16px; border-bottom: 1px solid #f0f0f0; font-size: .92rem; }
+.compare-table td:first-child, .compare-table th:first-child { text-align: left; font-weight: 600; color: var(--ink); }
+.compare-table th { font-family: var(--font-heading); font-weight: 800; background: #fafafa; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-col-us { background: #eafbf1; }
+.compare-table th.compare-col-us { color: var(--green-dark, #145C38); }
+.compare-yes { color: var(--green); font-weight: 800; font-size: 1.2rem; }
+.compare-no { color: #c0392b; font-weight: 800; font-size: 1.2rem; }
+
+/* ---- Objections / FAQ + stronger offer banner (homepage) ---- */
+.objections-section { margin: 64px auto; }
+.objection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+.objection-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 20px; }
+.objection-card h3 { margin: 0 0 8px; font-size: 1rem; font-family: var(--font-heading); }
+.objection-card p { margin: 0; font-size: .92rem; }
+.offer-banner {
+  margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  background: var(--green-dark, #145C38); color: #fff; border-radius: 14px; padding: 28px 32px;
+}
+.offer-banner h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 1.2rem; color: #fff; }
+.offer-banner p.muted { color: #cfe8da; margin: 0; }
+.offer-banner .btn { background: var(--cta-orange); white-space: nowrap; }
+.offer-banner .btn:hover { background: var(--cta-orange-dark); }
+@media (max-width: 640px) { .offer-banner { flex-direction: column; text-align: center; } }
+
+/* ---- Admin testimonials table ---- */
+.truncate-cell { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

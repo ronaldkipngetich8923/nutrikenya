@@ -11,6 +11,14 @@
 
   <h1><%= product.title %></h1>
 
+  <% if (productRating) { %>
+    <p class="star-rating">
+      <span class="stars" aria-hidden="true"><%= '★'.repeat(Math.round(productRating.average)) %><%= '☆'.repeat(5 - Math.round(productRating.average)) %></span>
+      <strong><%= productRating.average %></strong>
+      <span class="muted">(<%= productRating.count %> review<%= productRating.count === 1 ? '' : 's' %>)</span>
+    </p>
+  <% } %>
+
   <% if (product.product_type === 'challenge' && product.duration_days) { %>
     <p class="badge badge-amber"><%= product.duration_days %>-day challenge</p>
   <% } %>
@@ -36,6 +44,14 @@
         <p class="savings">Save KES <%= savings.toLocaleString() %> buying as a bundle</p>
       <% } %>
     </div>
+  <% } %>
+
+  <% if (featuredTestimonial) { %>
+    <blockquote class="review-quote">
+      <p class="stars" aria-hidden="true"><%= '★'.repeat(featuredTestimonial.rating) %><%= '☆'.repeat(5 - featuredTestimonial.rating) %></p>
+      <p>&ldquo;<%= featuredTestimonial.body %>&rdquo;</p>
+      <cite>&mdash; <%= featuredTestimonial.author_name %><%= featuredTestimonial.author_location ? ', ' + featuredTestimonial.author_location : '' %></cite>
+    </blockquote>
   <% } %>
 
   <div class="buy-box">

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<section class="admin-page">
+  <div class="admin-header">
+    <h1><%= testimonial && testimonial.id ? 'Edit testimonial' : 'New testimonial' %></h1>
+    <a class="btn btn-secondary btn-small" href="/admin/testimonials">&larr; Back to testimonials</a>
+  </div>
+
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+  <form method="post"
+        action="<%= testimonial && testimonial.id ? '/admin/testimonials/' + testimonial.id : '/admin/testimonials' %>">
+
+    <div class="form-field">
+      <label for="author_name">Customer name</label>
+      <input id="author_name" name="author_name" value="<%= (testimonial && testimonial.author_name) || '' %>" required />
+    </div>
+
+    <div class="form-field">
+      <label for="author_location">Location (optional, e.g. "Nairobi")</label>
+      <input id="author_location" name="author_location" value="<%= (testimonial && testimonial.author_location) || '' %>" />
+    </div>
+
+    <div class="form-field">
+      <label for="product_id">Which product is this about?</label>
+      <select id="product_id" name="product_id">
+        <option value="">General (shows on the homepage)</option>
+        <% products.forEach(function(p) { %>
+          <option value="<%= p.id %>" <%= testimonial && testimonial.product_id === p.id ? 'selected' : '' %>>
+            <%= p.title %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="rating">Rating</label>
+      <select id="rating" name="rating" required>
+        <% [5, 4, 3, 2, 1].forEach(function(n) { %>
+          <option value="<%= n %>" <%= testimonial && Number(testimonial.rating) === n ? 'selected' : '' %>>
+            <%= n %> star<%= n === 1 ? '' : 's' %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="body">What they said</label>
+      <textarea id="body" name="body" required><%= (testimonial && testimonial.body) || '' %></textarea>
+    </div>
+
+    <div class="form-field">
+      <label class="checkbox-row">
+        <input type="checkbox" name="is_published" value="1"
+               <%= !testimonial || testimonial.is_published ? 'checked' : '' %> />
+        Published (visible on the storefront)
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit"><%= testimonial && testimonial.id ? 'Save changes' : 'Add testimonial' %></button>
+    </div>
+  </form>
+</section>
+</body>
+</html>

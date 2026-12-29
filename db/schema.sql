@@ -84,6 +84,22 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Real customer testimonials, added by hand via /admin/testimonials. Never
+-- seeded with sample data -- a blank table means the site shows no
+-- testimonials/star-ratings until real ones are added, rather than ever
+-- displaying an invented review as if it were a genuine customer's.
+CREATE TABLE IF NOT EXISTS testimonials (
+  id TEXT PRIMARY KEY,
+  product_id TEXT REFERENCES products(id) ON DELETE CASCADE,  -- NULL = general/site-wide testimonial
+  author_name TEXT NOT NULL,
+  author_location TEXT,
+  rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  body TEXT NOT NULL,
+  is_published INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_testimonials_product ON testimonials (product_id);
+
 CREATE TABLE IF NOT EXISTS subscribers (
   id TEXT PRIMARY KEY,
   first_name TEXT,

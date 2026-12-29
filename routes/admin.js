@@ -241,4 +241,109 @@ router.post("/products/:productId/files/:fileId/delete", (req, res) => {
   res.redirect(`/admin/products/${req.params.productId}/edit`);
 });
 
+// ---- Testimonials (real customer reviews only -- never seeded/sample) ----
+// A testimonial with no product_id shows on the homepage "what customers
+// say" section; one tied to a product also shows on that product's page
+// (star rating + a quote above the buy button).
+router.get("/testimonials", (req, res) => {
+  const testimonials = db
+    .prepare(
+      `SELECT t.*, p.title AS product_title FROM testimonials t
+       LEFT JOIN products p ON p.id = t.product_id
+       ORDER BY t.created_at DESC`
+    )
+    .all();
+  res.render("admin/testimonials", { title: "Admin · Testimonials", testimonials });
+});
+
+router.get("/testimonials/new", (req, res) => {
+  const products = db.prepare("SELECT id, title FROM products WHERE is_active = 1 ORDER BY title").all();
+  res.render("admin/testimonial-form", {
+    title: "Admin · New testimonial",
+    testimonial: null,
+    products,
+    error: null,
+  });
+});
+
+router.post("/testimonials", (req, res) => {
+  const b = req.body;
+  const products = db.prepare("SELECT id, title FROM products WHERE is_active = 1 ORDER BY title").all();
+  const render = (error) =>
+    res.status(400).render("admin/testimonial-form", {
+      title: "Admin · New testimonial",
+      testimonial: b,
+      products,
+      error,
+    });
+
+  const rating = Number(b.rating);
+  if (!b.author_name || !b.body) return render("Name and testimonial text are required.");
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return render("Rating must be 1 to 5.");
+
+  db.prepare(
+    `INSERT INTO testimonials (id, product_id, author_name, author_location, rating, body, is_published)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    randomUUID(),
+    b.product_id || null,
+    b.author_name,
+    b.author_location || null,
+    rating,
+    b.body,
+    b.is_published ? 1 : 0
+  );
+  res.redirect("/admin/testimonials");
+});
+
+router.get("/testimonials/:id/edit", (req, res) => {
+  const testimonial = db.prepare("SELECT * FROM testimonials WHERE id = ?").get(req.params.id);
+  if (!testimonial) return res.status(404).render("404", { title: "Not found" });
+  const products = db.prepare("SELECT id, title FROM products WHERE is_active = 1 ORDER BY title").all();
+  res.render("admin/testimonial-form", {
+    title: "Admin · Edit testimonial",
+    testimonial,
+    products,
+    error: null,
+  });
+});
+
+router.post("/testimonials/:id", (req, res) => {
+  const existing = db.prepare("SELECT * FROM testimonials WHERE id = ?").get(req.params.id);
+  if (!existing) return res.status(404).render("404", { title: "Not found" });
+
+  const b = req.body;
+  const products = db.prepare("SELECT id, title FROM products WHERE is_active = 1 ORDER BY title").all();
+  const render = (error) =>
+    res.status(400).render("admin/testimonial-form", {
+      title: "Admin · Edit testimonial",
+      testimonial: { ...existing, ...b },
+      products,
+      error,
+    });
+
+  const rating = Number(b.rating);
+  if (!b.author_name || !b.body) return render("Name and testimonial text are required.");
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return render("Rating must be 1 to 5.");
+
+  db.prepare(
+    `UPDATE testimonials SET product_id = ?, author_name = ?, author_location = ?, rating = ?, body = ?, is_published = ?
+     WHERE id = ?`
+  ).run(
+    b.product_id || null,
+    b.author_name,
+    b.author_location || null,
+    rating,
+    b.body,
+    b.is_published ? 1 : 0,
+    existing.id
+  );
+  res.redirect("/admin/testimonials");
+});
+
+router.post("/testimonials/:id/delete", (req, res) => {
+  db.prepare("DELETE FROM testimonials WHERE id = ?").run(req.params.id);
+  res.redirect("/admin/testimonials");
+});
+
 module.exports = router;

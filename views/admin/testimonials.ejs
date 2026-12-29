@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body>
+<section class="admin-page">
+  <div class="admin-header">
+    <h1>Testimonials</h1>
+    <div class="form-actions">
+      <a class="btn" href="/admin/testimonials/new">+ New testimonial</a>
+      <a class="btn btn-secondary btn-small" href="/admin">&larr; Back to products</a>
+    </div>
+  </div>
+  <p class="muted">
+    Only add real customer feedback here -- a WhatsApp message, a Play Store
+    review, something said after a purchase. These show up on the homepage
+    and, when tied to a product, on that product's page (star rating + a
+    quote above the buy button). Nothing here is ever invented for you.
+  </p>
+
+  <table class="admin-table">
+    <thead>
+      <tr><th>Author</th><th>Product</th><th>Rating</th><th>Quote</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% testimonials.forEach(function(t) { %>
+        <tr>
+          <td><%= t.author_name %><% if (t.author_location) { %><br><span class="muted"><%= t.author_location %></span><% } %></td>
+          <td><%= t.product_title || 'General (homepage)' %></td>
+          <td><%= '★'.repeat(t.rating) %><%= '☆'.repeat(5 - t.rating) %></td>
+          <td class="truncate-cell"><%= t.body %></td>
+          <td><%= t.is_published ? 'Published' : 'Hidden' %></td>
+          <td>
+            <a class="btn btn-secondary btn-small" href="/admin/testimonials/<%= t.id %>/edit">Edit</a>
+            <form class="inline-form" method="post" action="/admin/testimonials/<%= t.id %>/delete"
+                  onsubmit="return confirm('Delete this testimonial?');">
+              <button class="btn btn-danger btn-small" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (testimonials.length === 0) { %>
+        <tr><td colspan="6" class="muted">No testimonials yet. Add your first real one.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>
