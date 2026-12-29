@@ -1,5 +1,6 @@
 :root {
   --green: #1E7A4C;
+  --green-dark: #145C38;
   --amber: #F2A33C;
   --ink: #171717;
   --muted: #6b6b6b;
@@ -45,8 +46,8 @@ a { color: inherit; text-decoration: none; }
 .catalogue-title { text-align: center; font-size: clamp(1.4rem, 2.8vw, 1.9rem); margin: 8px 0 0; }
 
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 32px; padding: 12px 0 56px; }
-.product-card { background: #fff; border: 1px solid #eee; border-radius: 16px; overflow: hidden; display: block; transition: box-shadow .15s, transform .15s; }
-.product-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.product-card { background: #fff; border: 1px solid #eee; border-radius: 16px; overflow: hidden; display: block; transition: border-color .12s ease; }
+.product-card:hover { border-color: var(--green); }
 .product-cover { aspect-ratio: 4/3; background-color: #eee; background-size: cover; background-position: center; position: relative; }
 .badge { display: inline-block; background: #333; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; text-transform: capitalize; }
 .badge-challenge { background: var(--amber); }
@@ -102,7 +103,8 @@ a { color: inherit; text-decoration: none; }
 .footer-form-err { color: #c0392b; }
 .footer-bottom { border-top: 1px solid #eee; padding: 18px 0; text-align: center; font-size: 13px; }
 
-.whatsapp-fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 50; }
+.whatsapp-fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 50; transition: background-color .12s ease; }
+.whatsapp-fab:hover { background: #1ebc5a; }
 
 /* ---- Auth / account / admin ---- */
 .auth-page { max-width: 420px; margin: 0 auto; padding: 56px 16px; }
@@ -114,9 +116,12 @@ a { color: inherit; text-decoration: none; }
 }
 .form-field textarea { resize: vertical; min-height: 80px; }
 .btn { display: inline-block; background: var(--green); color: #fff; border: none; border-radius: 8px;
-  padding: 10px 18px; font-weight: 600; cursor: pointer; font-size: 15px; }
+  padding: 10px 18px; font-weight: 600; cursor: pointer; font-size: 15px; transition: background-color .12s ease; }
+.btn:hover { background: var(--green-dark); }
 .btn.btn-secondary { background: #fff; color: var(--ink); border: 1px solid #ddd; }
+.btn.btn-secondary:hover { background: #f5f5f5; }
 .btn.btn-danger { background: #c0392b; }
+.btn.btn-danger:hover { background: #a3291d; }
 .btn-small { padding: 6px 12px; font-size: 13px; }
 .form-actions { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
 .auth-switch { margin-top: 18px; font-size: 14px; color: var(--muted); }
@@ -160,7 +165,8 @@ a { color: inherit; text-decoration: none; }
 .reset-hero-stages .stage-arrow { color: var(--green); font-weight: 700; }
 .reset-hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .btn-pill { border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: .92rem; }
-.btn-outline { background: transparent; border: 2px solid var(--green); color: var(--green); }
+.btn-outline { background: transparent; border: 2px solid var(--green); color: var(--green); transition: background-color .12s ease, color .12s ease; }
+.btn-outline:hover { background: var(--green); color: #fff; }
 .reset-hero-watermark { position: absolute; top: 16px; right: 24px; color: #d7ece0; font-size: .72rem; font-weight: 600; margin: 0; letter-spacing: .02em; }
 .reset-hero-phone { height: min(300px, 88%); width: auto; }
 @media (max-width: 760px) { .reset-hero-phone { height: 260px; } }
@@ -183,7 +189,8 @@ a { color: inherit; text-decoration: none; }
 /* ---- Trust bar: payment reassurance + accepted-method badges ---- */
 .trust-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px auto 28px; max-width: 920px; }
 @media (max-width: 640px) { .trust-bar { grid-template-columns: 1fr; } }
-.trust-box { border: 1px solid #eee; border-radius: 12px; padding: 28px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.trust-box { border: 1px solid #eee; border-radius: 12px; padding: 28px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: border-color .12s ease; }
+.trust-box:hover { border-color: var(--green); }
 .trust-box p { margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1.35; }
 .trust-label { color: var(--muted); font-weight: 600 !important; font-size: .9rem !important; margin-bottom: 16px !important; text-transform: uppercase; letter-spacing: .04em; }
 .pay-brand-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
