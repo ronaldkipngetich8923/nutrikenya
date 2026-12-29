@@ -12,6 +12,23 @@ const { randomUUID } = require("crypto");
 const db = require("./index");
 const { PRIVATE_DIR } = require("../lib/paths");
 
+// Real photos (Unsplash, free to use under the Unsplash License -- no
+// attribution or permission required) in place of the original abstract
+// SVG covers, one per product.
+function unsplash(photoId) {
+  return `https://images.unsplash.com/${photoId}?w=800&auto=format&fit=crop&q=80`;
+}
+const COVER_IMAGE_BY_SLUG = {
+  "20-kenyan-protein-meals": unsplash("photo-1519708227418-c8fd9a32b7a2"), // grilled fish + vegetables
+  "21-day-flat-tummy": unsplash("photo-1549060279-7e168fcee0c2"), // barbell lift
+  "90-day-kenya-body-reset": unsplash("photo-1703668984128-b506579acdd2"), // dumbbells
+  "keto-meal-plan": unsplash("photo-1578830610378-23b3b0edef93"), // avocado bowl
+  "pregnancy-meal-plan": unsplash("photo-1542814880-7e62cf14b7c8"), // vegetable salad
+  "14-day-no-starch-no-sugar": unsplash("photo-1600335894314-bd5413779668"), // sliced vegetables/fruit
+  "30-day-calorie-deficit": unsplash("photo-1493690283958-32df2c86326e"), // dumbbells
+  "fitness-starter-bundle": unsplash("photo-1589579234096-25cb6b83e021"), // dumbbell
+};
+
 function upsertProduct(p) {
   const existing = db.prepare("SELECT id FROM products WHERE slug = ?").get(p.slug);
   if (existing) return { id: existing.id, created: false };
@@ -65,7 +82,7 @@ const ebookId = seedProduct(
     title: "20 Kenyan Protein Meals for Healthy Living",
     description: "High-protein Kenyan recipes for everyday meals.",
     price_kes: 499,
-    cover_image_url: "/img/covers/20-kenyan-protein-meals.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["20-kenyan-protein-meals"],
     audience_tags: ["budget"],
     duration_days: null,
   },
@@ -80,7 +97,7 @@ const flatTummyId = seedProduct(
     description:
       "A 21-day plan to reduce bloating and tone up using everyday Kenyan meals, quick recipes, and a simple daily tracker.",
     price_kes: 899,
-    cover_image_url: "/img/covers/21-day-flat-tummy.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["21-day-flat-tummy"],
     audience_tags: ["women"],
     duration_days: 21,
   },
@@ -95,7 +112,7 @@ seedProduct(
     description:
       "A step-by-step 90-day roadmap using real Kenyan meals: sugar detox, a no-carb reset, a flat-tummy focus, then a lasting rhythm to keep the results.",
     price_kes: 2499,
-    cover_image_url: "/img/covers/90-day-kenya-body-reset.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["90-day-kenya-body-reset"],
     audience_tags: ["women", "professionals"],
     duration_days: 90,
   },
@@ -109,7 +126,7 @@ const ketoId = seedProduct(
     title: "Kenyan Keto Meal Plan",
     description: "Low-carb meals using locally available ingredients.",
     price_kes: 1299,
-    cover_image_url: "/img/covers/keto-meal-plan.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["keto-meal-plan"],
     audience_tags: ["keto"],
     duration_days: null,
   },
@@ -124,7 +141,7 @@ seedProduct(
     description:
       "Balanced meals for each trimester. Not a substitute for medical advice -- consult your doctor.",
     price_kes: 1299,
-    cover_image_url: "/img/covers/pregnancy-meal-plan.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["pregnancy-meal-plan"],
     audience_tags: ["pregnancy"],
     duration_days: null,
   },
@@ -139,7 +156,7 @@ seedProduct(
     description:
       "Skip starch and added sugar for 14 days and feel the difference in energy, waistline, and cravings -- a clear day-by-day plan with meals, quick recipes, and a shopping list.",
     price_kes: 899,
-    cover_image_url: "/img/covers/14-day-no-starch-no-sugar.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["14-day-no-starch-no-sugar"],
     audience_tags: ["women", "budget"],
     duration_days: 14,
   },
@@ -154,7 +171,7 @@ seedProduct(
     description:
       "Lose weight this month without giving up ugali, chapati, or nyama choma -- a day-by-day calorie-deficit guide built around home-cooked meals and eating out.",
     price_kes: 450,
-    cover_image_url: "/img/covers/30-day-calorie-deficit.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["30-day-calorie-deficit"],
     audience_tags: ["budget"],
     duration_days: 30,
   },
@@ -168,7 +185,7 @@ const bundleId = seedProduct(
     title: "Fitness Starter Bundle",
     description: "The 21-Day Flat Tummy Challenge plus the Kenyan Keto Meal Plan, bundled at a discount.",
     price_kes: 1799,
-    cover_image_url: "/img/covers/fitness-starter-bundle.svg",
+    cover_image_url: COVER_IMAGE_BY_SLUG["fitness-starter-bundle"],
     audience_tags: ["women", "keto"],
     duration_days: null,
   },
@@ -187,6 +204,19 @@ if (!bundleExists) {
     bundleId,
     ketoId
   );
+}
+
+// The live site's products were already seeded with the old SVG covers
+// before this change, and upsertProduct() above only inserts products
+// that don't exist yet -- it never updates an existing row. So on top of
+// changing the defaults for a fresh install, explicitly swap in the real
+// photos for any product still pointing at its original placeholder SVG.
+// Scoped to exactly that old path, so it never overwrites a cover image
+// someone has since customized via the admin panel.
+for (const [slug, url] of Object.entries(COVER_IMAGE_BY_SLUG)) {
+  db.prepare(
+    `UPDATE products SET cover_image_url = ? WHERE slug = ? AND cover_image_url = ?`
+  ).run(url, slug, `/img/covers/${slug}.svg`);
 }
 
 console.log("Seed complete.");
