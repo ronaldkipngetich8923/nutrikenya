@@ -4,7 +4,10 @@
       <img src="/img/logo.png" alt="NutriKenya" class="brand-logo" />
       <span>NutriKenya</span>
     </a>
-    <nav class="nav-account">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-account" id="site-nav">
       <a href="/">Home</a>
       <a href="https://wa.me/<%= process.env.WHATSAPP_NUMBER %>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       <a href="/about">About</a>

@@ -15,6 +15,30 @@
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
+    // Mobile nav: hamburger toggle reveals/hides the nav panel.
+    var navToggle = document.querySelector(".nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (navToggle && nav) {
+      var setOpen = function (open) {
+        nav.classList.toggle("is-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      navToggle.addEventListener("click", function () {
+        setOpen(!nav.classList.contains("is-open"));
+      });
+      // Tapping a link in the menu closes it, so the next page doesn't load
+      // behind an already-open panel.
+      nav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) setOpen(false);
+      });
+      // Tapping outside the open menu closes it too.
+      document.addEventListener("click", function (e) {
+        if (!nav.classList.contains("is-open")) return;
+        if (nav.contains(e.target) || navToggle.contains(e.target)) return;
+        setOpen(false);
+      });
+    }
+
     // Smooth scrolling, enabled only after the page has finished loading
     // and settled wherever it's going to land (the top, or a #catalogue
     // anchor from a filter click). Turning it on up front made the browser

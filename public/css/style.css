@@ -40,9 +40,22 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
 .hero p { color: var(--muted); max-width: 560px; margin: 0 auto; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 20px; align-items: center; }
-.chip { border: 1px solid #ddd; background: #fff; padding: 6px 14px; border-radius: 999px; font-size: 14px; text-transform: capitalize; }
+.chip {
+  border: 1.5px solid var(--green);
+  background: #eafbf1;
+  color: var(--green-dark, #145C38);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: background-color .12s ease, color .12s ease;
+}
+.chip:hover { background: #d7f3e3; }
 .chip.active { background: var(--green); border-color: var(--green); color: #fff; }
-.chip.tag.active { background: var(--amber); border-color: var(--amber); }
+.chip.tag { border-color: var(--amber); background: #fff6e8; color: #8a5a10; }
+.chip.tag:hover { background: #ffecc9; }
+.chip.tag.active { background: var(--amber); border-color: var(--amber); color: #fff; }
 .sep { color: #ccc; margin: 0 4px; }
 
 /* ---- Intro / feature / trust sections (homepage, below hero) ---- */
@@ -187,6 +200,31 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
 .file-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px; border-bottom: 1px solid #f3f3f3; }
 .inline-form { display: inline; }
 .nav-account { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+
+/* Mobile menu: a hamburger toggle that reveals the nav as a dropdown panel,
+   instead of the links wrapping/crowding the header on narrow screens. */
+.nav-toggle {
+  display: none;
+  width: 40px; height: 40px; padding: 0;
+  background: none; border: none; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; }
+@media (max-width: 760px) {
+  .nav-toggle { display: flex; }
+  .nav-account {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; border-bottom: 1px solid #eee; box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    padding: 8px 16px 16px;
+  }
+  .nav-account.is-open { display: flex; }
+  .nav-account a, .nav-account form { width: 100%; }
+  .nav-account a { padding: 12px 0; border-bottom: 1px solid #f3f3f3; }
+  .nav-account .btn { width: 100%; margin-top: 8px; }
+  .header-row { position: relative; }
+}
 
 /* ---- 90-day reset hero banner (homepage) ---- */
 .reset-hero-wrap { padding-top: 20px; }
