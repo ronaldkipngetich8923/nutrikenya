@@ -6,59 +6,115 @@
 
 <% if (heroProduct) { %>
 <div class="container reset-hero-wrap">
-<section class="reset-hero">
-  <div class="reset-hero-left">
-    <p class="reset-hero-kicker">NutriKenya</p>
-    <h1><%= heroProduct.title %></h1>
-    <p class="reset-hero-sub">A step-by-step plan using real Kenyan meals</p>
-    <p class="reset-hero-stages">
-      <span>Sugar Detox</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
-      <span>No-Carb Reset</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
-      <span>Flat-Tummy Focus</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
-      <span>Lasting Rhythm</span>
-    </p>
-    <div class="reset-hero-ctas">
-      <a class="btn btn-pill" href="/products/<%= heroProduct.slug %>">Start my 90-day reset</a>
-      <a class="btn btn-pill btn-outline" href="/products/<%= heroProduct.slug %>">See what's inside</a>
-    </div>
+<section class="hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Featured plans">
+
+  <div class="hero-slide is-active" data-slide="0">
+    <section class="reset-hero">
+      <div class="reset-hero-left">
+        <p class="reset-hero-kicker">NutriKenya</p>
+        <h1><%= heroProduct.title %></h1>
+        <p class="reset-hero-sub">A step-by-step plan using real Kenyan meals</p>
+        <p class="reset-hero-stages">
+          <span>Sugar Detox</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
+          <span>No-Carb Reset</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
+          <span>Flat-Tummy Focus</span><span class="stage-arrow" aria-hidden="true">&rarr;</span>
+          <span>Lasting Rhythm</span>
+        </p>
+        <div class="reset-hero-ctas">
+          <a class="btn btn-pill" href="/products/<%= heroProduct.slug %>">Start my 90-day reset</a>
+          <a class="btn btn-pill btn-outline" href="/products/<%= heroProduct.slug %>">See what's inside</a>
+        </div>
+      </div>
+      <div class="reset-hero-right">
+        <p class="reset-hero-watermark">www.nutrikenya.com</p>
+        <img class="reset-hero-model reset-hero-model-man"
+             src="https://images.unsplash.com/photo-1545346315-f4c47e3e1b55?w=500&auto=format&fit=crop&q=80"
+             alt="" aria-hidden="true" loading="lazy" />
+        <img class="reset-hero-model reset-hero-model-woman"
+             src="https://images.unsplash.com/photo-1635862705338-be244c27e349?w=500&auto=format&fit=crop&q=80"
+             alt="" aria-hidden="true" loading="lazy" />
+        <svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" class="reset-hero-phone">
+          <rect x="6" y="6" width="288" height="318" rx="28" fill="#0d2318" />
+          <rect x="16" y="16" width="268" height="298" rx="20" fill="#145C38" />
+          <text x="150" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#fff">90-Day Kenya</text>
+          <text x="150" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#F2A33C">Body Reset</text>
+          <text x="150" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#d7ece0">A step-by-step roadmap to a healthier</text>
+          <text x="150" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#d7ece0">rhythm using Kenyan meals</text>
+          <rect x="54" y="136" width="192" height="52" rx="12" fill="#1E7A4C" />
+          <g transform="translate(86 148)">
+            <path d="M8 26 C2 26 0 22 0 17 L0 9 C0 4 3 1 7 1 C9 1 10 2 11 3 C12 1 14 0 16 0 C20 0 23 3 23 7 L23 11 C23 11 24 9 26 9 C28 9 30 11 30 13 L30 18 C30 23 26 26 21 26 Z" fill="#F2A33C" />
+          </g>
+          <text x="150" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#fff">Built for real results</text>
+          <g font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#145C38">
+            <rect x="24" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
+            <text x="51" y="226" text-anchor="middle">Week 1</text>
+            <text x="51" y="238" text-anchor="middle">Sugar Detox</text>
+            <rect x="90" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
+            <text x="117" y="222" text-anchor="middle">Week 2-3</text>
+            <text x="117" y="233" text-anchor="middle">No-Carb</text>
+            <text x="117" y="244" text-anchor="middle">Reset</text>
+            <rect x="156" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
+            <text x="183" y="226" text-anchor="middle">Month 2</text>
+            <text x="183" y="238" text-anchor="middle">Flat Tummy</text>
+            <rect x="222" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
+            <text x="249" y="222" text-anchor="middle">Month 3</text>
+            <text x="249" y="233" text-anchor="middle">Lasting</text>
+            <text x="249" y="244" text-anchor="middle">Rhythm</text>
+          </g>
+        </svg>
+      </div>
+    </section>
   </div>
-  <div class="reset-hero-right">
-    <p class="reset-hero-watermark">www.nutrikenya.com</p>
-    <img class="reset-hero-model reset-hero-model-man"
-         src="https://images.unsplash.com/photo-1545346315-f4c47e3e1b55?w=500&auto=format&fit=crop&q=80"
-         alt="" aria-hidden="true" loading="lazy" />
-    <img class="reset-hero-model reset-hero-model-woman"
-         src="https://images.unsplash.com/photo-1635862705338-be244c27e349?w=500&auto=format&fit=crop&q=80"
-         alt="" aria-hidden="true" loading="lazy" />
-    <svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" class="reset-hero-phone">
-      <rect x="6" y="6" width="288" height="318" rx="28" fill="#0d2318" />
-      <rect x="16" y="16" width="268" height="298" rx="20" fill="#145C38" />
-      <text x="150" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#fff">90-Day Kenya</text>
-      <text x="150" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#F2A33C">Body Reset</text>
-      <text x="150" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#d7ece0">A step-by-step roadmap to a healthier</text>
-      <text x="150" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#d7ece0">rhythm using Kenyan meals</text>
-      <rect x="54" y="136" width="192" height="52" rx="12" fill="#1E7A4C" />
-      <g transform="translate(86 148)">
-        <path d="M8 26 C2 26 0 22 0 17 L0 9 C0 4 3 1 7 1 C9 1 10 2 11 3 C12 1 14 0 16 0 C20 0 23 3 23 7 L23 11 C23 11 24 9 26 9 C28 9 30 11 30 13 L30 18 C30 23 26 26 21 26 Z" fill="#F2A33C" />
-      </g>
-      <text x="150" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#fff">Built for real results</text>
-      <g font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#145C38">
-        <rect x="24" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
-        <text x="51" y="226" text-anchor="middle">Week 1</text>
-        <text x="51" y="238" text-anchor="middle">Sugar Detox</text>
-        <rect x="90" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
-        <text x="117" y="222" text-anchor="middle">Week 2-3</text>
-        <text x="117" y="233" text-anchor="middle">No-Carb</text>
-        <text x="117" y="244" text-anchor="middle">Reset</text>
-        <rect x="156" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
-        <text x="183" y="226" text-anchor="middle">Month 2</text>
-        <text x="183" y="238" text-anchor="middle">Flat Tummy</text>
-        <rect x="222" y="208" width="54" height="40" rx="8" fill="#eafbf1" />
-        <text x="249" y="222" text-anchor="middle">Month 3</text>
-        <text x="249" y="233" text-anchor="middle">Lasting</text>
-        <text x="249" y="244" text-anchor="middle">Rhythm</text>
-      </g>
-    </svg>
+
+  <div class="hero-slide" data-slide="1">
+    <section class="reset-hero reset-hero-alt">
+      <div class="reset-hero-left">
+        <p class="reset-hero-kicker">Fitness Starter Bundle</p>
+        <h1>2 Plans, 1 Price</h1>
+        <p class="reset-hero-sub">The 21-Day Flat Tummy Challenge plus the Kenyan Keto Meal Plan, bundled at a discount.</p>
+        <div class="reset-hero-ctas">
+          <a class="btn btn-pill" href="/products/fitness-starter-bundle">See the bundle price</a>
+          <a class="btn btn-pill btn-outline" href="/products/fitness-starter-bundle">What's inside</a>
+        </div>
+      </div>
+      <div class="reset-hero-right">
+        <img class="reset-hero-feature-photo"
+             src="https://images.unsplash.com/photo-1589579234096-25cb6b83e021?w=700&auto=format&fit=crop&q=80"
+             alt="Dumbbell and fitness gear" loading="lazy" />
+      </div>
+    </section>
+  </div>
+
+  <div class="hero-slide" data-slide="2">
+    <section class="reset-hero reset-hero-alt">
+      <div class="reset-hero-left">
+        <p class="reset-hero-kicker">NutriKenya</p>
+        <h1>Meal Plans &amp; Challenges for Every Kenyan Goal</h1>
+        <p class="reset-hero-sub">Pay with M-Pesa, Airtel Money or card. Instant download, lifetime access.</p>
+        <div class="reset-hero-ctas">
+          <a class="btn btn-pill" href="#catalogue">Browse all plans</a>
+        </div>
+      </div>
+      <div class="reset-hero-right">
+        <div class="hero-pay-card">
+          <p class="trust-label">Secured by Paystack</p>
+          <div class="pay-brand-row">
+            <span class="pay-brand airtel">airtel<br><span class="pay-brand-sub">money</span></span>
+            <span class="pay-brand mastercard"><i></i><i></i></span>
+            <span class="pay-brand visa">VISA</span>
+            <span class="pay-brand mpesa">M-PESA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <button type="button" class="hero-arrow hero-arrow-prev" aria-label="Previous slide">&#10094;</button>
+  <button type="button" class="hero-arrow hero-arrow-next" aria-label="Next slide">&#10095;</button>
+  <div class="hero-dots" role="tablist" aria-label="Slides">
+    <button type="button" class="hero-dot is-active" data-slide-target="0" aria-label="Show slide 1" aria-selected="true"></button>
+    <button type="button" class="hero-dot" data-slide-target="1" aria-label="Show slide 2" aria-selected="false"></button>
+    <button type="button" class="hero-dot" data-slide-target="2" aria-label="Show slide 3" aria-selected="false"></button>
   </div>
 </section>
 </div>
@@ -82,31 +138,19 @@
   </p>
 </section>
 
-<section class="container feature-row">
-  <div class="feature-visual">
-    <img src="https://images.unsplash.com/photo-1658308766948-01c85ade2737?w=800&auto=format&fit=crop&q=80"
-         alt="A colorful bowl of healthy food" loading="lazy" width="320" height="260" />
-    <span class="feature-visual-badge feature-visual-badge-1">Weight Loss<br>Meal Plans</span>
-    <span class="feature-visual-badge feature-visual-badge-2">Budget<br>Friendly</span>
-  </div>
-  <div class="feature-copy">
-    <h2>Find Your Perfect Plan</h2>
-    <p class="muted">
-      Match a plan to your own health and wellness goal &mdash; every tag below filters the
-      catalogue below instantly.
-    </p>
-    <div class="feature-tags">
-      <a class="chip chip-lg" href="/?tag=keto#catalogue">Weight loss</a>
-      <a class="chip chip-lg chip-featured" href="/?tag=diabetes#catalogue">
-        <span class="chip-star" aria-hidden="true">&#9733;</span>
-        Diabetes-friendly
-        <span class="chip-featured-badge">Most requested</span>
-      </a>
-      <a class="chip chip-lg" href="/?tag=pregnancy#catalogue">Pregnancy-safe</a>
-      <a class="chip chip-lg" href="/?tag=family#catalogue">Family meals</a>
-      <a class="chip chip-lg" href="/?tag=budget#catalogue">Budget</a>
-      <a class="chip chip-lg" href="/?tag=professionals#catalogue">Busy professionals</a>
-    </div>
+<section class="container feature-row-plain">
+  <h2 class="feature-plain-title">Find your perfect plan that<br>matches your health &amp; wellness goal.</h2>
+  <div class="feature-tags feature-tags-center">
+    <a class="chip chip-lg" href="/?tag=keto#catalogue">Weight loss</a>
+    <a class="chip chip-lg chip-featured" href="/?tag=diabetes#catalogue">
+      <span class="chip-star" aria-hidden="true">&#9733;</span>
+      Diabetes-friendly
+      <span class="chip-featured-badge">Most requested</span>
+    </a>
+    <a class="chip chip-lg" href="/?tag=pregnancy#catalogue">Pregnancy-safe</a>
+    <a class="chip chip-lg" href="/?tag=family#catalogue">Family meals</a>
+    <a class="chip chip-lg" href="/?tag=budget#catalogue">Budget</a>
+    <a class="chip chip-lg" href="/?tag=professionals#catalogue">Busy professionals</a>
   </div>
 </section>
 
@@ -123,6 +167,16 @@
       <span class="pay-brand mpesa">M-PESA</span>
     </div>
   </div>
+</section>
+
+<section class="container whatsapp-banner">
+  <div class="whatsapp-banner-copy">
+    <h2>Not sure which plan is right for you?</h2>
+    <p>Message us on WhatsApp and we'll help you pick the right meal plan or challenge for your goal &mdash; real replies, not a bot.</p>
+  </div>
+  <a class="btn btn-pill whatsapp-banner-btn"
+     href="https://wa.me/<%= process.env.WHATSAPP_NUMBER %>?text=<%= encodeURIComponent('Hi! I\'d like help choosing a NutriKenya plan.') %>"
+     target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
 </section>
 
 <section id="catalogue" class="container">

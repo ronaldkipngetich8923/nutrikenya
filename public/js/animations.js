@@ -39,6 +39,46 @@
       });
     }
 
+    // Hero carousel: swaps between the 90-day-reset, bundle, and payment-
+    // trust slides. Auto-advances unless the visitor prefers reduced motion;
+    // any manual interaction (arrow, dot) resets the auto-advance timer so
+    // it doesn't jump away right after someone picks a slide on purpose.
+    var carousel = document.getElementById("hero-carousel");
+    if (carousel) {
+      var slides = Array.prototype.slice.call(carousel.querySelectorAll(".hero-slide"));
+      var dots = Array.prototype.slice.call(carousel.querySelectorAll(".hero-dot"));
+      var prevBtn = carousel.querySelector(".hero-arrow-prev");
+      var nextBtn = carousel.querySelector(".hero-arrow-next");
+      var current = 0;
+      var timer = null;
+
+      var show = function (index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (s, i) { s.classList.toggle("is-active", i === current); });
+        dots.forEach(function (d, i) {
+          d.classList.toggle("is-active", i === current);
+          d.setAttribute("aria-selected", i === current ? "true" : "false");
+        });
+      };
+
+      var restartTimer = function () {
+        if (timer) clearInterval(timer);
+        if (prefersReduced || slides.length < 2) return;
+        timer = setInterval(function () { show(current + 1); }, 6500);
+      };
+
+      if (prevBtn) prevBtn.addEventListener("click", function () { show(current - 1); restartTimer(); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); restartTimer(); });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () { show(i); restartTimer(); });
+      });
+      // Pause while the pointer is over the carousel, resume on leave.
+      carousel.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
+      carousel.addEventListener("mouseleave", restartTimer);
+
+      restartTimer();
+    }
+
     // Smooth scrolling, enabled only after the page has finished loading
     // and settled wherever it's going to land (the top, or a #catalogue
     // anchor from a filter click). Turning it on up front made the browser
