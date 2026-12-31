@@ -41,6 +41,9 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 20px; align-items: center; }
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: 1.5px solid var(--green);
   background: #eafbf1;
   color: var(--green-dark, #145C38);
@@ -49,14 +52,54 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
   font-size: 14px;
   font-weight: 600;
   text-transform: capitalize;
-  transition: background-color .12s ease, color .12s ease;
+  box-shadow: 0 1px 2px rgba(20, 92, 56, 0.06);
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
-.chip:hover { background: #d7f3e3; }
+.chip:hover { background: #d7f3e3; box-shadow: 0 4px 10px rgba(20, 92, 56, 0.14); transform: translateY(-1px); }
 .chip.active { background: var(--green); border-color: var(--green); color: #fff; }
 .chip.tag { border-color: var(--amber); background: #fff6e8; color: #8a5a10; }
-.chip.tag:hover { background: #ffecc9; }
+.chip.tag:hover { background: #ffecc9; box-shadow: 0 4px 10px rgba(242, 163, 60, 0.2); }
 .chip.tag.active { background: var(--amber); border-color: var(--amber); color: #fff; }
 .sep { color: #ccc; margin: 0 4px; }
+
+/* "Find Your Perfect Plan" goal chips: a larger, premium-feeling variant of the
+   same chip, with one entry (Diabetes-friendly) visually promoted since most
+   of our clients are managing diabetes and should spot their plan instantly. */
+.chip-lg {
+  padding: 10px 20px;
+  font-size: 15px;
+  text-transform: none;
+}
+.chip-featured {
+  position: relative;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark, #145C38) 100%);
+  border-color: var(--green-dark, #145C38);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(20, 92, 56, 0.28);
+  padding-right: 16px;
+}
+.chip-featured:hover {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark, #145C38) 100%);
+  box-shadow: 0 8px 20px rgba(20, 92, 56, 0.34);
+  transform: translateY(-2px);
+}
+.chip-star { color: #ffd76a; font-size: 13px; }
+.chip-featured-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--green-dark, #145C38);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-left: 2px;
+}
+@media (max-width: 760px) {
+  .chip-featured-badge { display: block; margin: 4px auto 0; width: fit-content; }
+  .chip-featured { flex-wrap: wrap; justify-content: center; padding: 10px 16px; }
+}
 
 /* ---- Intro / feature / trust sections (homepage, below hero) ---- */
 .intro-section { text-align: center; padding: 48px 0 8px; }
