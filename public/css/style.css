@@ -399,13 +399,16 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
 .cta-band p { max-width: 640px; margin: 0 auto; }
 
 /* ---- Trust bar: payment reassurance + accepted-method badges ---- */
-.trust-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px auto 28px; max-width: 920px; }
-.trust-box { border: 1px solid #eee; border-radius: 12px; padding: 28px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: border-color .12s ease; }
+.trust-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px auto 28px; max-width: 960px; }
+.trust-box { border: 1px solid #eee; border-radius: 12px; padding: 28px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: border-color .12s ease; }
 .trust-box:hover { border-color: var(--green); }
 .trust-box p { margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1.35; }
 .trust-label { color: var(--muted); font-weight: 600 !important; font-size: .9rem !important; margin-bottom: 16px !important; text-transform: uppercase; letter-spacing: .04em; }
-.pay-brand-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
-.pay-brand { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 18px; border-radius: 9px; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; line-height: 1.1; }
+/* Kept deliberately narrow (padding/gap/sizes below) so all four badges
+   stay on one line like kenyanplate's reference, instead of wrapping into
+   a cramped 2x2 grid once the box is narrower than their combined width. */
+.pay-brand-row { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: nowrap; }
+.pay-brand { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 10px; border-radius: 8px; font-weight: 800; font-size: .88rem; letter-spacing: .02em; line-height: 1.1; white-space: nowrap; }
 /* On a narrow phone, the grid drops to one column -- but without scaling
    the type and logos down too, each box ends up oversized and the pair
    reads as two huge slabs rather than the compact, tidy card a reference
@@ -425,12 +428,12 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
   .pay-brand .pay-brand-sub { font-size: .58rem; }
 }
 .pay-brand.mpesa { color: #4a2b00; background: #4caf1b; }
-.pay-brand.airtel { color: #fff; background: #ed1c24; text-align: center; font-size: .9rem; text-transform: lowercase; }
-.pay-brand .pay-brand-sub { font-size: .75rem; font-weight: 600; }
-.pay-brand.visa { color: #1a1f71; background: #fff; border: 1px solid #ddd; font-style: italic; font-size: 1.3rem; }
-.pay-brand.mastercard { background: #fff; border: 1px solid #ddd; width: 72px; gap: 0; }
-.pay-brand.mastercard i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; }
-.pay-brand.mastercard i:first-child { background: #eb001b; margin-right: -10px; }
+.pay-brand.airtel { color: #fff; background: #ed1c24; text-align: center; font-size: .78rem; text-transform: lowercase; }
+.pay-brand .pay-brand-sub { font-size: .64rem; font-weight: 600; }
+.pay-brand.visa { color: #1a1f71; background: #fff; border: 1px solid #ddd; font-style: italic; font-size: 1.05rem; }
+.pay-brand.mastercard { background: #fff; border: 1px solid #ddd; width: 56px; gap: 0; padding: 0; }
+.pay-brand.mastercard i { display: inline-block; width: 21px; height: 21px; border-radius: 50%; }
+.pay-brand.mastercard i:first-child { background: #eb001b; margin-right: -8px; }
 .pay-brand.mastercard i:last-child { background: #f79e1b; opacity: .85; }
 
 /* ---- WhatsApp help banner (homepage): real contact channel, not a fake
