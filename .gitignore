@@ -6,3 +6,9 @@ uploads/private/*
 *.log
 uploads/covers/*
 !uploads/covers/.gitkeep
+# Real deliverable files themselves aren't auto-committed -- see
+# content/deliverables/README.md. Add an exception here per file once you've
+# confirmed you want it committed.
+content/deliverables/*.pdf
+content/deliverables/*.docx
+content/deliverables/*.zip

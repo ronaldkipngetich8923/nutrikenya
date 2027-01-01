@@ -58,6 +58,23 @@ function placeholderFile(fileName, title) {
   return fileName;
 }
 
+// A real file committed under content/deliverables/<slug>.<ext> takes
+// priority over the auto-generated placeholder -- drop one there (see that
+// folder's README) and this picks it up on the next boot, with no admin
+// upload needed. It's copied into uploads/private/ (which Render doesn't
+// persist) every boot, same self-healing approach as the placeholders.
+const DELIVERABLES_DIR = path.join(__dirname, "..", "content", "deliverables");
+function findRealDeliverable(slug) {
+  if (!fs.existsSync(DELIVERABLES_DIR)) return null;
+  const match = fs.readdirSync(DELIVERABLES_DIR).find((f) => f.startsWith(`${slug}.`));
+  if (!match) return null;
+  const destPath = path.join(PRIVATE_DIR, match);
+  if (!fs.existsSync(destPath)) {
+    fs.copyFileSync(path.join(DELIVERABLES_DIR, match), destPath);
+  }
+  return match;
+}
+
 function addFileOnce(productId, fileName, label) {
   const existing = db
     .prepare("SELECT id FROM product_files WHERE product_id = ? AND file_path = ?")
@@ -70,8 +87,21 @@ function addFileOnce(productId, fileName, label) {
 
 function seedProduct(p, fileLabel) {
   const { id } = upsertProduct(p);
-  const fileName = placeholderFile(`${p.slug}.txt`, p.title);
-  addFileOnce(id, fileName, fileLabel || `${p.title} (download)`);
+  const label = fileLabel || `${p.title} (download)`;
+  const realFile = findRealDeliverable(p.slug);
+  const fileName = realFile || placeholderFile(`${p.slug}.txt`, p.title);
+  addFileOnce(id, fileName, label);
+
+  // This product was already seeded (with the old placeholder row) before a
+  // real file showed up in content/deliverables/ -- drop the now-stale
+  // placeholder row so customers get one clean download, not a leftover
+  // placeholder alongside the real file. Scoped to exactly the placeholder's
+  // own path, so it never removes a file an admin uploaded by hand.
+  if (realFile) {
+    db.prepare(
+      `DELETE FROM product_files WHERE product_id = ? AND file_path = ? AND file_path != ?`
+    ).run(id, `${p.slug}.txt`, realFile);
+  }
   return id;
 }
 
