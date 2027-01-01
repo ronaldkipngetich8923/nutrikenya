@@ -1,0 +1,9 @@
+<div class="push-optin">
+  <button type="button" id="push-optin-btn" class="btn btn-secondary">Notify me on this device when it's ready</button>
+  <p class="muted push-optin-status" id="push-optin-status"></p>
+</div>
+<script>
+  window.__pushOrderId = <%- JSON.stringify(orderId) %>;
+  window.__pushPublicKey = <%- JSON.stringify(webpushPublicKey) %>;
+</script>
+<script src="/js/push-subscribe.js"></script>

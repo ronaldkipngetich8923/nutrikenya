@@ -168,23 +168,27 @@ router.get("/checkout/success", async (req, res) => {
   // customer depend on an email that may never arrive (e.g. no email
   // provider configured).
   let downloads = [];
-  if (state === "paid" && reference) {
+  let orderId = null;
+  if (reference) {
     const order = db.prepare("SELECT * FROM orders WHERE paystack_reference = ?").get(reference);
     if (order) {
-      downloads = db
-        .prepare(
-          `SELECT d.* FROM deliveries d
-           JOIN order_items oi ON oi.id = d.order_item_id
-           WHERE oi.order_id = ? AND d.expires_at > datetime('now')
-           ORDER BY d.sent_at DESC`
-        )
-        .all(order.id);
-      const seen = new Set();
-      downloads = downloads.filter((d) => {
-        if (seen.has(d.file_label)) return false;
-        seen.add(d.file_label);
-        return true;
-      });
+      orderId = order.id;
+      if (state === "paid") {
+        downloads = db
+          .prepare(
+            `SELECT d.* FROM deliveries d
+             JOIN order_items oi ON oi.id = d.order_item_id
+             WHERE oi.order_id = ? AND d.expires_at > datetime('now')
+             ORDER BY d.sent_at DESC`
+          )
+          .all(order.id);
+        const seen = new Set();
+        downloads = downloads.filter((d) => {
+          if (seen.has(d.file_label)) return false;
+          seen.add(d.file_label);
+          return true;
+        });
+      }
     }
   }
 
@@ -193,6 +197,12 @@ router.get("/checkout/success", async (req, res) => {
     reference,
     pending: state !== "paid",
     downloads,
+    // Lets the page offer a "notify me when it's ready" push opt-in while
+    // payment is still confirming or the download is still being prepared --
+    // only worth rendering that control when both an order and the
+    // server's VAPID public key exist.
+    orderId,
+    webpushPublicKey: process.env.WEBPUSH_PUBLIC_KEY || null,
   });
 });
 

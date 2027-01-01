@@ -10,6 +10,7 @@
        If you were charged, your access opens by itself as soon as it's confirmed --
        no need to pay again.</p>
     <p class="muted">Still nothing after a few minutes? Use the WhatsApp button in the corner and quote your order reference.</p>
+    <% if (orderId && webpushPublicKey) { %><%- include('partials/push-optin') %><% } %>
   <% } else { %>
     <h1>Payment received 🎉</h1>
     <% if (typeof downloads !== 'undefined' && downloads.length > 0) { %>
@@ -23,6 +24,7 @@
     <% } else { %>
       <p>Your download is being prepared<% if (reference) { %> (ref: <%= reference %>)<% } %>.
          It'll also appear under "My account" within a minute.</p>
+      <% if (orderId && webpushPublicKey) { %><%- include('partials/push-optin') %><% } %>
     <% } %>
     <p class="muted">Didn't get it? Use the WhatsApp button in the corner and quote your order reference.</p>
   <% } %>
